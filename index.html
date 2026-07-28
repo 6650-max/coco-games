@@ -418,9 +418,16 @@ function openDetail(id){
   $('#dSide').innerHTML=others.map(o=>`<button class="mini" data-id="${o.id}"><div class="mthumb">${o.thumb?`<img src="${o.thumb}" onerror="this.remove()" alt="${o.title}">`:`<span>${o.emoji}</span>`}</div><div><div class="mt">${o.title}</div><div class="mr">★ ${o.rating.toFixed(1)}</div></div></button>`).join('');
   $('#dSide').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{openDetail(m.dataset.id);$('#detail').scrollTop=0;});
   const fs=document.getElementById('fsBtn');if(fs)fs.onclick=goFS;
+  const wasOpen=$('#detail').classList.contains('show');
   $('#detail').classList.add('show');$('#dClose').style.display='flex';document.body.style.overflow='hidden';$('#detail').scrollTop=0;
+  if(!wasOpen){try{history.pushState({coco:'game'},'');}catch(e){}}
 }
-function closeDetail(){$('#detail').classList.remove('show');document.body.classList.remove('fs-on');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';}
+function closeDetail(fromPop){
+  if(!$('#detail').classList.contains('show'))return;
+  $('#detail').classList.remove('show');document.body.classList.remove('fs-on');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';
+  if(!fromPop && history.state && history.state.coco==='game'){try{history.back();}catch(e){}}
+}
+window.addEventListener('popstate',()=>{if($('#detail').classList.contains('show'))closeDetail(true);});
 $('#dClose').onclick=closeDetail;$('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('show')&&!document.fullscreenElement)closeDetail();});
 
