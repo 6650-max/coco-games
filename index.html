@@ -220,7 +220,6 @@
         <button data-l="ko">🇰🇷 한국어</button><button data-l="en">🇺🇸 English</button><button data-l="ja">🇯🇵 日本語</button>
       </div>
     </div>
-    <button class="glogin" id="glogin"><span class="g">G</span><span class="txt" id="loginTxt"></span></button>
   </div>
 </header>
 
@@ -428,13 +427,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classL
 $('#burger').onclick=()=>{window.innerWidth<=900?document.body.classList.toggle('nav-open'):document.body.classList.toggle('collapsed');};
 $('#scdim').onclick=()=>document.body.classList.remove('nav-open');
 let tT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2200);}
-$('#glogin').onclick=()=>toast(t('loginToast'));
 $('#langBtn').onclick=e=>{e.stopPropagation();$('#langMenu').classList.toggle('show');};
 document.addEventListener('click',()=>$('#langMenu').classList.remove('show'));
 $('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
 function applyLang(){
   document.documentElement.lang=L;
-  $('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');
+  $('#q').placeholder=t('search');
   // 푸터 다국어
   $('#fAbout').textContent=ct('footAbout');$('#fPrivacy').textContent=ct('footPrivacy');
   $('#fTerms').textContent=ct('footTerms');$('#fContact').textContent=ct('footContact');
