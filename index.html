@@ -218,7 +218,8 @@
     <div class="lang">
       <button class="lang-btn" id="langBtn">🌐 <span id="langCur">KR</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-l="ko">🇰🇷 한국어</button><button data-l="en">🇺🇸 English</button><button data-l="ja">🇯🇵 日本語</button>
+        <button data-l="en">🇺🇸 English</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button>
+        <button data-l="id">🇮🇩 Indonesia</button><button data-l="vi">🇻🇳 Tiếng Việt</button><button data-l="th">🇹🇭 ไทย</button>
       </div>
     </div>
   </div>
@@ -255,27 +256,30 @@ const DICT={
   ko:{search:'게임 및 카테고리 검색…',login:'구글로 로그인',continue:'계속 플레이하기',recommend:'당신을 위한 추천',featured:'추천 게임',fresh:'새로운 게임',next:'다음 게임 플레이',rating:'평점',share:'공유',category:'카테고리',orient:'방향성',platform:'플랫폼',platV:'브라우저 (PC·모바일)',orientS:' 방향',about:'게임 소개',howto:'게임 방법',hot:'인기',new:'NEW',top:'TOP',play:'▶ 플레이',empty:'이 카테고리에 게임이 없어요 🕹️',search_r:'검색',loading:'게임 불러오는 중…',loginToast:'구글 로그인은 다음 단계에서 연결할게요 🔧',feedErr:'피드 연결 실패 — 기본 게임으로 표시 중',fs:'전체화면'},
   en:{search:'Search games & categories…',login:'Sign in',continue:'Continue Playing',recommend:'For You',featured:'Featured',fresh:'New Games',next:'Play Next',rating:'Rating',share:'Share',category:'Category',orient:'Orientation',platform:'Platform',platV:'Browser (PC·Mobile)',orientS:'',about:'About',howto:'How to Play',hot:'HOT',new:'NEW',top:'TOP',play:'▶ Play',empty:'No games in this category 🕹️',search_r:'Search',loading:'Loading games…',loginToast:'Google sign-in will be wired up next 🔧',feedErr:'Feed failed — showing default games',fs:'Fullscreen'},
   ja:{search:'ゲーム・カテゴリを検索…',login:'ログイン',continue:'プレイを続ける',recommend:'あなたへのおすすめ',featured:'おすすめ',fresh:'新着ゲーム',next:'次のゲーム',rating:'評価',share:'共有',category:'カテゴリ',orient:'向き',platform:'プラットフォーム',platV:'ブラウザ (PC・モバイル)',orientS:'',about:'ゲーム紹介',howto:'遊び方',hot:'人気',new:'NEW',top:'TOP',play:'▶ プレイ',empty:'このカテゴリにはゲームがありません 🕹️',search_r:'検索',loading:'ゲームを読み込み中…',loginToast:'Googleログインは次のステップで接続します 🔧',feedErr:'フィード取得失敗 — デフォルト表示中',fs:'全画面'},
+  id:{search:'Cari game & kategori…',login:'Masuk',continue:'Lanjut Bermain',recommend:'Untuk Anda',featured:'Unggulan',fresh:'Game Baru',next:'Main Berikutnya',rating:'Rating',share:'Bagikan',category:'Kategori',orient:'Orientasi',platform:'Platform',platV:'Browser (PC·Ponsel)',orientS:'',about:'Tentang',howto:'Cara Bermain',hot:'HOT',new:'BARU',top:'TOP',play:'▶ Main',empty:'Belum ada game di kategori ini 🕹️',search_r:'Cari',loading:'Memuat game…',loginToast:'Login Google akan disiapkan nanti 🔧',feedErr:'Feed gagal — menampilkan game default',fs:'Layar Penuh'},
+  vi:{search:'Tìm trò chơi & thể loại…',login:'Đăng nhập',continue:'Chơi Tiếp',recommend:'Dành Cho Bạn',featured:'Nổi Bật',fresh:'Trò Chơi Mới',next:'Chơi Tiếp Theo',rating:'Đánh giá',share:'Chia sẻ',category:'Thể loại',orient:'Hướng',platform:'Nền tảng',platV:'Trình duyệt (PC·Di động)',orientS:'',about:'Giới thiệu',howto:'Cách Chơi',hot:'HOT',new:'MỚI',top:'TOP',play:'▶ Chơi',empty:'Chưa có trò chơi trong thể loại này 🕹️',search_r:'Tìm',loading:'Đang tải trò chơi…',loginToast:'Đăng nhập Google sẽ được thêm sau 🔧',feedErr:'Lỗi feed — hiển thị trò chơi mặc định',fs:'Toàn màn hình'},
+  th:{search:'ค้นหาเกมและหมวดหมู่…',login:'เข้าสู่ระบบ',continue:'เล่นต่อ',recommend:'สำหรับคุณ',featured:'แนะนำ',fresh:'เกมใหม่',next:'เล่นเกมถัดไป',rating:'คะแนน',share:'แชร์',category:'หมวดหมู่',orient:'แนวการเล่น',platform:'แพลตฟอร์ม',platV:'เบราว์เซอร์ (PC·มือถือ)',orientS:'',about:'เกี่ยวกับ',howto:'วิธีเล่น',hot:'ฮอต',new:'ใหม่',top:'TOP',play:'▶ เล่น',empty:'ยังไม่มีเกมในหมวดนี้ 🕹️',search_r:'ค้นหา',loading:'กำลังโหลดเกม…',loginToast:'จะเพิ่มการเข้าสู่ระบบ Google ในภายหลัง 🔧',feedErr:'ฟีดล้มเหลว — แสดงเกมเริ่มต้น',fs:'เต็มจอ'},
 };
 let L='ko';const t=k=>DICT[L][k];
 
 const NAV_MAIN=[
-  {id:'home',emo:'🏠',t:{ko:'홈',en:'Home',ja:'ホーム'}},
-  {id:'new',emo:'✨',t:{ko:'신규 게임',en:'New',ja:'新着'}},
-  {id:'hot',emo:'🔥',t:{ko:'인기 게임',en:'Popular',ja:'人気'}},
-  {id:'rank',emo:'🏆',t:{ko:'순위표',en:'Leaderboard',ja:'ランキング'}},
+  {id:'home',emo:'🏠',t:{ko:'홈',en:'Home',ja:'ホーム',id:'Beranda',vi:'Trang chủ',th:'หน้าแรก'}},
+  {id:'new',emo:'✨',t:{ko:'신규 게임',en:'New',ja:'新着',id:'Baru',vi:'Mới',th:'ใหม่'}},
+  {id:'hot',emo:'🔥',t:{ko:'인기 게임',en:'Popular',ja:'人気',id:'Populer',vi:'Phổ biến',th:'ยอดนิยม'}},
+  {id:'rank',emo:'🏆',t:{ko:'순위표',en:'Leaderboard',ja:'ランキング',id:'Peringkat',vi:'Bảng xếp hạng',th:'อันดับ'}},
 ];
 const NAV_GENRE=[
-  {id:'action',emo:'⚡',t:{ko:'액션',en:'Action',ja:'アクション'}},
-  {id:'puzzle',emo:'🧩',t:{ko:'퍼즐',en:'Puzzle',ja:'パズル'}},
-  {id:'arcade',emo:'🕹️',t:{ko:'아케이드',en:'Arcade',ja:'アーケード'}},
-  {id:'shoot',emo:'🎯',t:{ko:'슈팅',en:'Shooting',ja:'シューティング'}},
-  {id:'sports',emo:'⚽',t:{ko:'스포츠',en:'Sports',ja:'スポーツ'}},
-  {id:'drive',emo:'🚗',t:{ko:'운전',en:'Racing',ja:'レース'}},
-  {id:'adv',emo:'🧭',t:{ko:'어드벤처',en:'Adventure',ja:'アドベンチャー'}},
-  {id:'clicker',emo:'👆',t:{ko:'클리커',en:'Clicker',ja:'クリッカー'}},
-  {id:'board',emo:'♟️',t:{ko:'보드',en:'Board',ja:'ボード'}},
-  {id:'word',emo:'🔤',t:{ko:'단어',en:'Word',ja:'ワード'}},
-  {id:'multi',emo:'👥',t:{ko:'2인용·멀티',en:'2P·Multi',ja:'2人·マルチ'}},
+  {id:'action',emo:'⚡',t:{ko:'액션',en:'Action',ja:'アクション',id:'Aksi',vi:'Hành động',th:'แอ็คชัน'}},
+  {id:'puzzle',emo:'🧩',t:{ko:'퍼즐',en:'Puzzle',ja:'パズル',id:'Teka-teki',vi:'Giải đố',th:'ปริศนา'}},
+  {id:'arcade',emo:'🕹️',t:{ko:'아케이드',en:'Arcade',ja:'アーケード',id:'Arkade',vi:'Arcade',th:'อาร์เคด'}},
+  {id:'shoot',emo:'🎯',t:{ko:'슈팅',en:'Shooting',ja:'シューティング',id:'Tembak',vi:'Bắn súng',th:'ยิง'}},
+  {id:'sports',emo:'⚽',t:{ko:'스포츠',en:'Sports',ja:'スポーツ',id:'Olahraga',vi:'Thể thao',th:'กีฬา'}},
+  {id:'drive',emo:'🚗',t:{ko:'운전',en:'Racing',ja:'レース',id:'Balap',vi:'Đua xe',th:'แข่งรถ'}},
+  {id:'adv',emo:'🧭',t:{ko:'어드벤처',en:'Adventure',ja:'アドベンチャー',id:'Petualangan',vi:'Phiêu lưu',th:'ผจญภัย'}},
+  {id:'clicker',emo:'👆',t:{ko:'클리커',en:'Clicker',ja:'クリッカー',id:'Clicker',vi:'Clicker',th:'คลิกเกอร์'}},
+  {id:'board',emo:'♟️',t:{ko:'보드',en:'Board',ja:'ボード',id:'Papan',vi:'Cờ bàn',th:'บอร์ด'}},
+  {id:'word',emo:'🔤',t:{ko:'단어',en:'Word',ja:'ワード',id:'Kata',vi:'Chữ',th:'คำศัพท์'}},
+  {id:'multi',emo:'👥',t:{ko:'2인용·멀티',en:'2P·Multi',ja:'2人·マルチ',id:'2 Pemain',vi:'2 Người',th:'2 คน'}},
 ];
 const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Shooter:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action',Casual:'arcade',Cooking:'arcade',Match3:'puzzle','Match 3':'puzzle','Bubble Shooter':'puzzle',Bejeweled:'puzzle',Jigsaw:'puzzle',Mahjong:'puzzle',Solitaire:'board',Cards:'board',Casino:'board',Educational:'word',Quiz:'word',Music:'arcade','.IO':'multi',IO:'multi',Skill:'arcade'};
 const GENRE_EMOJI={action:'⚡',puzzle:'🧩',arcade:'🕹️',shoot:'🎯',sports:'⚽',drive:'🚗',adv:'🧭',clicker:'👆',board:'♟️',word:'🔤',multi:'👥'};
@@ -311,6 +315,36 @@ const CT={
     feat:g=>[`インストール・登録なしでブラウザですぐプレイ`,`PC・スマホ対応（レスポンシブ・全画面）`,`${g.cat}ジャンルの無料HTML5ゲーム`,`いつでも再プレイ可能、100%無料`],
     tips:g=>[`初めての場合は操作に慣れてからスピードを上げましょう。`,`右下の全画面（⛶）ボタンで大きく遊べます。`,`スマホでは横向きにすると遊びやすいゲームもあります。`],
     faq:g=>[[`${g.title}は無料ですか？`,`はい、CoCo Gamesのすべてのゲームは100%無料でダウンロード不要です。`],[`インストールや登録は必要ですか？`,`いいえ。ブラウザでクリックするだけですぐ遊べます。`],[`スマホでもできますか？`,`はい、スマホ・タブレットのブラウザでプレイできます。`]],
+  },
+  id:{
+    introTitle:'Selamat datang di CoCo Games',
+    intro:'CoCo Games adalah portal game online gratis yang bisa langsung kamu mainkan di browser — tanpa instal, tanpa daftar. Nikmati 200+ game HTML5 gratis dari kategori aksi, teka-teki, arkade, tembak, balap hingga 2 pemain, baik di desktop maupun ponsel. Setiap game langsung jalan dengan satu klik, dan game baru terus ditambahkan. Ubah waktu bosanmu jadi seru dengan pilihan hari ini.',
+    secFeatures:'Fitur', secTips:'Tips', secFaq:'FAQ',
+    footAbout:'Tentang', footPrivacy:'Kebijakan Privasi', footTerms:'Ketentuan', footContact:'Kontak', footDmca:'DMCA',
+    footDesc:'Game online gratis, tanpa instal',
+    feat:g=>[`Langsung main di browser — tanpa instal atau daftar`,`Bisa di desktop dan ponsel (responsif · layar penuh)`,`Game HTML5 gratis kategori ${g.cat}`,`Main kapan saja, 100% gratis`],
+    tips:g=>[`Jika pertama kali, biasakan kontrol dulu sebelum mempercepat.`,`Tekan tombol layar penuh (⛶) di kanan bawah untuk tampilan lebih besar.`,`Di ponsel, beberapa game lebih enak dimainkan dalam mode lanskap.`],
+    faq:g=>[[`Apakah ${g.title} gratis?`,`Ya, semua game di CoCo Games 100% gratis tanpa unduhan.`],[`Perlu instal atau daftar?`,`Tidak. Cukup klik dan mainkan langsung di browser.`],[`Bisa di ponsel?`,`Ya, bisa dimainkan di browser ponsel dan tablet.`]],
+  },
+  vi:{
+    introTitle:'Chào mừng đến với CoCo Games',
+    intro:'CoCo Games là cổng trò chơi trực tuyến miễn phí bạn có thể chơi ngay trên trình duyệt — không cài đặt, không đăng ký. Thưởng thức hơn 200 trò chơi HTML5 miễn phí thuộc các thể loại hành động, giải đố, arcade, bắn súng, đua xe và 2 người, trên cả máy tính lẫn di động. Mọi trò chơi khởi động chỉ với một cú nhấp, và trò chơi mới liên tục được thêm vào. Biến những phút giây nhàm chán thành niềm vui với lựa chọn hôm nay.',
+    secFeatures:'Tính năng', secTips:'Mẹo', secFaq:'Câu hỏi thường gặp',
+    footAbout:'Giới thiệu', footPrivacy:'Chính sách bảo mật', footTerms:'Điều khoản', footContact:'Liên hệ', footDmca:'DMCA',
+    footDesc:'Trò chơi trực tuyến miễn phí, không cần cài đặt',
+    feat:g=>[`Chơi ngay trên trình duyệt — không cài đặt hay đăng ký`,`Hoạt động trên máy tính và di động (đáp ứng · toàn màn hình)`,`Trò chơi HTML5 miễn phí thể loại ${g.cat}`,`Chơi mọi lúc, 100% miễn phí`],
+    tips:g=>[`Nếu chơi lần đầu, hãy làm quen điều khiển trước khi tăng tốc.`,`Nhấn nút toàn màn hình (⛶) ở góc dưới bên phải để xem lớn hơn.`,`Trên di động, một số trò chơi hợp với chế độ ngang hơn.`],
+    faq:g=>[[`${g.title} có miễn phí không?`,`Có, mọi trò chơi trên CoCo Games đều miễn phí 100% và không cần tải.`],[`Có cần cài đặt hay đăng ký không?`,`Không. Chỉ cần nhấp và chơi ngay trên trình duyệt.`],[`Có chơi được trên di động không?`,`Có, bạn có thể chơi trên trình duyệt điện thoại và máy tính bảng.`]],
+  },
+  th:{
+    introTitle:'ยินดีต้อนรับสู่ CoCo Games',
+    intro:'CoCo Games คือพอร์ทัลเกมออนไลน์ฟรีที่คุณเล่นได้ทันทีบนเบราว์เซอร์ — ไม่ต้องติดตั้ง ไม่ต้องสมัคร เพลิดเพลินกับเกม HTML5 ฟรีกว่า 200 เกม ทั้งแอ็คชัน ปริศนา อาร์เคด ยิง แข่งรถ และ 2 ผู้เล่น ทั้งบนคอมพิวเตอร์และมือถือ ทุกเกมเริ่มเล่นได้ด้วยคลิกเดียว และมีเกมใหม่เพิ่มอยู่เสมอ เปลี่ยนช่วงเวลาน่าเบื่อให้สนุกด้วยเกมของวันนี้',
+    secFeatures:'คุณสมบัติ', secTips:'เคล็ดลับ', secFaq:'คำถามที่พบบ่อย',
+    footAbout:'เกี่ยวกับ', footPrivacy:'นโยบายความเป็นส่วนตัว', footTerms:'ข้อกำหนด', footContact:'ติดต่อ', footDmca:'DMCA',
+    footDesc:'เกมออนไลน์ฟรี ไม่ต้องติดตั้ง',
+    feat:g=>[`เล่นได้ทันทีบนเบราว์เซอร์ — ไม่ต้องติดตั้งหรือสมัคร`,`รองรับทั้งคอมพิวเตอร์และมือถือ (responsive · เต็มจอ)`,`เกม HTML5 ฟรีหมวด ${g.cat}`,`เล่นได้ทุกเมื่อ ฟรี 100%`],
+    tips:g=>[`หากเล่นครั้งแรก ให้คุ้นเคยกับการควบคุมก่อนเพิ่มความเร็ว`,`กดปุ่มเต็มจอ (⛶) มุมขวาล่างเพื่อดูภาพใหญ่ขึ้น`,`บนมือถือ บางเกมเล่นในแนวนอนจะสะดวกกว่า`],
+    faq:g=>[[`${g.title} เล่นฟรีไหม?`,`ใช่ ทุกเกมบน CoCo Games ฟรี 100% ไม่ต้องดาวน์โหลด`],[`ต้องติดตั้งหรือสมัครไหม?`,`ไม่ต้อง แค่คลิกแล้วเล่นได้เลยบนเบราว์เซอร์`],[`เล่นบนมือถือได้ไหม?`,`ได้ เล่นบนเบราว์เซอร์มือถือและแท็บเล็ตได้`]],
   },
 };
 const ct=k=>CT[L][k];
@@ -457,7 +491,8 @@ $('#scdim').onclick=()=>document.body.classList.remove('nav-open');
 let tT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2200);}
 $('#langBtn').onclick=e=>{e.stopPropagation();$('#langMenu').classList.toggle('show');};
 document.addEventListener('click',()=>$('#langMenu').classList.remove('show'));
-$('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
+const LCODE={ko:'KR',en:'EN',ja:'JP',id:'ID',vi:'VI',th:'TH'};
+$('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent=LCODE[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
 function applyLang(){
   document.documentElement.lang=L;
   $('#q').placeholder=t('search');
@@ -473,9 +508,12 @@ function applyLang(){
   const nav=(navigator.language||navigator.userLanguage||'en').toLowerCase();
   if(nav.startsWith('ko'))L='ko';
   else if(nav.startsWith('ja'))L='ja';
+  else if(nav.startsWith('id')||nav.startsWith('in'))L='id';
+  else if(nav.startsWith('vi'))L='vi';
+  else if(nav.startsWith('th'))L='th';
   else L='en';  // 그 외 국가는 영어
 })();
-$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];
+$('#langCur').textContent=LCODE[L];
 $('#langMenu').querySelector('[data-l="'+L+'"]').classList.add('on');
 renderNav();applyLang();
 loadGames();
