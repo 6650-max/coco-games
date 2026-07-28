@@ -247,7 +247,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const FEED_URL='https://gamemonetize.com/feed.php?format=0&num=200&page=1';
+/* ===== 게임 피드 (GamePix 메인 + GameMonetize 합침) ===== */
+const FEED_GAMEPIX='https://feeds.gamepix.com/v2/json?sid=5A8O5&pagination=96&page=1';
+const FEED_MONETIZE='https://gamemonetize.com/feed.php?format=0&num=200&page=1';
 
 const DICT={
   ko:{search:'게임 및 카테고리 검색…',login:'구글로 로그인',continue:'계속 플레이하기',recommend:'당신을 위한 추천',featured:'추천 게임',fresh:'새로운 게임',next:'다음 게임 플레이',rating:'평점',share:'공유',category:'카테고리',orient:'방향성',platform:'플랫폼',platV:'브라우저 (PC·모바일)',orientS:' 방향',about:'게임 소개',howto:'게임 방법',hot:'인기',new:'NEW',top:'TOP',play:'▶ 플레이',empty:'이 카테고리에 게임이 없어요 🕹️',search_r:'검색',loading:'게임 불러오는 중…',loginToast:'구글 로그인은 다음 단계에서 연결할게요 🔧',feedErr:'피드 연결 실패 — 기본 게임으로 표시 중',fs:'전체화면'},
@@ -275,7 +277,7 @@ const NAV_GENRE=[
   {id:'word',emo:'🔤',t:{ko:'단어',en:'Word',ja:'ワード'}},
   {id:'multi',emo:'👥',t:{ko:'2인용·멀티',en:'2P·Multi',ja:'2人·マルチ'}},
 ];
-const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action'};
+const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Shooter:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action',Casual:'arcade',Cooking:'arcade',Match3:'puzzle','Match 3':'puzzle','Bubble Shooter':'puzzle',Bejeweled:'puzzle',Jigsaw:'puzzle',Mahjong:'puzzle',Solitaire:'board',Cards:'board',Casino:'board',Educational:'word',Quiz:'word',Music:'arcade','.IO':'multi',IO:'multi',Skill:'arcade'};
 const GENRE_EMOJI={action:'⚡',puzzle:'🧩',arcade:'🕹️',shoot:'🎯',sports:'⚽',drive:'🚗',adv:'🧭',clicker:'👆',board:'♟️',word:'🔤',multi:'👥'};
 
 /* ===== 소개글 · 푸터 · 상세 콘텐츠 (3개국어) ===== */
@@ -337,17 +339,35 @@ function hashId(s){let h=0;for(let i=0;i<(''+s).length;i++)h=(h*31+(''+s).charCo
 function clean(s){return (s||'').replace(/&amp;/g,'&').replace(/&mdash;|&ndash;| mdash | ndash /g,'—').replace(/&rsquo;|&#39;/g,"'").replace(/&hellip;/g,'…').replace(/&rarr;| rarr /g,'→').replace(/&larr;| larr /g,'←').replace(/ uarr /g,'↑').replace(/ darr /g,'↓').replace(/ middot /g,' · ').replace(/&bull;| bull /g,'• ').replace(/ zwj /g,' ').replace(/&zwj;/g,'').replace(/\s+/g,' ').trim();}
 function mapItem(it,i){
   const w=+it.width||1,h=+it.height||1, gid=CATMAP[it.category]||'arcade';
-  return {id:it.id,title:clean(it.title),url:it.url,thumb:it.thumb,genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
+  return {id:'gm_'+it.id,title:clean(it.title),url:it.url,thumb:it.thumb,genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
     orient:w>=h?'가로':'세로',tags:(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,6),
     desc:clean(it.description),howto:clean(it.instructions),rating:(8+(hashId(it.id)%16)/10),new:i<8,hot:i%9===4,top:i%13===6};
+}
+/* GamePix JSON Feed 매퍼 (quality_score를 실제 평점으로 사용) */
+function mapGamePix(it,i){
+  const gid=CATMAP[it.category]||'arcade';
+  const w=+it.width||1,h=+it.height||1;
+  const q=(typeof it.quality_score==='number')?it.quality_score:null;
+  return {id:'gp_'+(it.namespace||it.id||i),title:clean(it.title),
+    url:it.url,thumb:it.image||it.banner_image||'',genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
+    orient:it.orientation?(it.orientation==='portrait'?'세로':'가로'):(w>=h?'가로':'세로'),
+    tags:[],desc:clean(it.description||it.content_text||''),howto:'',
+    rating:q!=null?Math.max(7.5,Math.min(9.9,+(q*10).toFixed(1))):(8+(hashId(it.title)%16)/10),
+    new:i<8,hot:i%9===4,top:i%13===6};
 }
 
 function showLoading(){$('#main').innerHTML=`<div class="loading"><span class="spin"></span>${t('loading')}</div>`;}
 async function loadGames(){
   showLoading();
-  try{const r=await fetch(FEED_URL);const data=await r.json();
-    if(!Array.isArray(data)||!data.length)throw 0;GAMES=data.map(mapItem);}
-  catch(e){GAMES=BAKED.map(mapItem);toast(t('feedErr'));}
+  let gp=[],gm=[];
+  const [r1,r2]=await Promise.allSettled([
+    fetch(FEED_GAMEPIX).then(r=>r.json()),
+    fetch(FEED_MONETIZE).then(r=>r.json())
+  ]);
+  if(r1.status==='fulfilled'){try{const d=r1.value;const items=Array.isArray(d)?d:(d.items||[]);gp=items.map(mapGamePix);}catch(e){}}
+  if(r2.status==='fulfilled'){try{const d=r2.value;if(Array.isArray(d))gm=d.map(mapItem);}catch(e){}}
+  GAMES=gp.concat(gm);   // GamePix(메인) 먼저 + GameMonetize
+  if(!GAMES.length){GAMES=BAKED.map(mapItem);toast(t('feedErr'));}
   routeNav(activeNav);
 }
 
