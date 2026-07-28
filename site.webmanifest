@@ -1,0 +1,13 @@
+{
+  "name": "CoCo Games",
+  "short_name": "CoCo Games",
+  "description": "설치 없이 즐기는 무료 온라인 게임 포털",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1f26",
+  "theme_color": "#1c1f26",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
