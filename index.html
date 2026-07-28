@@ -7,12 +7,14 @@
 <meta name="description" content="설치 없이 브라우저에서 바로! 액션·퍼즐·아케이드·2인용 무료 게임 포털, 코코게임즈.">
 
 <!-- ============================================================
-  CoCo Games (코코게임즈) — v4  [GameMonetize 피드 자동 연결]
-  · 게임은 아래 FEED_URL 에서 자동으로 불러옴 (하나씩 코드 추가 X)
-  · 게임 더 늘리기: GameMonetize에서 num=50 → num=100 등으로 바꿔서 새 URL을 FEED_URL에 넣기
-  · 피드를 못 불러오면(CORS/오프라인) 아래 BAKED 목록으로 자동 대체
-  · 구글 로그인 / 젬·아바타 / ads.txt·애드센스 → 다음 단계
-  · index.html 과 coco-logo.png 를 같은 폴더에 함께 배포할 것
+  CoCo Games (코코게임즈) — v5
+  · 게임은 FEED_URL 에서 자동 로딩 (지금 200개)
+  · 게임 더/덜: FEED_URL 의 num=200 숫자만 바꾸면 됨
+  · 런처: 전체화면 버튼(⛶) 지원 (모바일에서 크게 플레이)
+  · 게임 방법(instructions) 표시 추가
+  · 모바일: 큰 썸네일 2열
+  · 제목/설명 번역 → 도메인 + 번역 단계에서 (지금은 원문)
+  · index.html 과 coco-logo.png 를 같은 폴더에 함께 배포
 ============================================================ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,88 +23,52 @@
 
 <style>
   :root{
-    --bg:#1c1f26;
-    --bg-2:#23262e;
-    --sidebar:#14161c;     /* 사이드바 (어둡게) */
-    --surface:#2a2d36;
-    --surface-2:#393d48;
-    --line:#3a3e48;
-    --text:#f2f0f4;
-    --muted:#a49faa;
-    --accent:#ff5f97;      /* 코코 핑크 */
-    --accent-d:#ec4c84;
-    --accent-2:#ffb03a;    /* 코코 오렌지 */
-    --aqua:#38cdd6;
-    --gold:#ffc94d;
+    --bg:#1c1f26;--bg-2:#23262e;--sidebar:#14161c;--surface:#2a2d36;--surface-2:#393d48;--line:#3a3e48;
+    --text:#f2f0f4;--muted:#a49faa;--accent:#ff5f97;--accent-d:#ec4c84;--accent-2:#ffb03a;--aqua:#38cdd6;--gold:#ffc94d;
     --grad:linear-gradient(120deg,var(--accent),var(--accent-2));
-    --sidebar-w:230px;
-    --header:88px;
-    --radius:20px;
+    --sidebar-w:230px;--header:88px;--radius:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--text);min-height:100vh;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-    background:radial-gradient(1100px 560px at 82% -12%, rgba(255,176,58,.10), transparent 60%),
-      radial-gradient(760px 420px at -5% 2%, rgba(255,95,151,.08), transparent 55%),
-      linear-gradient(180deg,#20232b,#171920)}
+  body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:radial-gradient(1100px 560px at 82% -12%, rgba(255,176,58,.10), transparent 60%),radial-gradient(760px 420px at -5% 2%, rgba(255,95,151,.08), transparent 55%),linear-gradient(180deg,#20232b,#171920)}
   button{font-family:inherit}
-  ::-webkit-scrollbar{height:8px;width:8px}
-  ::-webkit-scrollbar-thumb{background:#3c4757;border-radius:20px}
-  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#3c4757;border-radius:20px}::-webkit-scrollbar-track{background:transparent}
 
-  /* 헤더 */
-  header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:40;display:flex;align-items:center;gap:16px;
-    padding:0 18px;background:rgba(28,31,38,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .burger{width:36px;height:36px;border:0;background:transparent;color:var(--text);font-size:19px;cursor:pointer;
-    border-radius:9px;flex:0 0 auto;display:grid;place-items:center;transition:background .13s}
+  header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:40;display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(28,31,38,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .burger{width:36px;height:36px;border:0;background:transparent;color:var(--text);font-size:19px;cursor:pointer;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;transition:background .13s}
   .burger:hover{background:var(--surface)}
   .brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
   .brand-logo{height:80px;width:auto;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
-  @media(max-width:520px){.brand-logo{height:54px}}
   .search{flex:1;max-width:500px;margin:0 auto;position:relative}
-  .search input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);
-    padding:0 42px 0 16px;font-size:14px;outline:none;transition:border-color .15s}
-  .search input:focus{border-color:var(--accent)}
-  .search input::placeholder{color:var(--muted)}
+  .search input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);padding:0 42px 0 16px;font-size:14px;outline:none;transition:border-color .15s}
+  .search input:focus{border-color:var(--accent)}.search input::placeholder{color:var(--muted)}
   .search .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
   .h-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
   .lang{position:relative}
-  .lang-btn{height:38px;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--text);background:transparent;
-    border:1px solid var(--line);border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .13s}
+  .lang-btn{height:38px;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .13s}
   .lang-btn:hover{border-color:var(--accent)}
-  .lang-menu{position:absolute;top:46px;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;
-    padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.4);z-index:50}
+  .lang-menu{position:absolute;top:46px;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.4);z-index:50}
   .lang-menu.show{display:flex}
-  .lang-menu button{text-align:left;padding:9px 12px;border:0;background:transparent;color:var(--text);border-radius:8px;
-    cursor:pointer;font-weight:600;font-size:14px}
-  .lang-menu button:hover{background:var(--surface-2)}
-  .lang-menu button.on{background:var(--accent);color:#fff}
-  .glogin{height:40px;padding:0 15px;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface);
-    border:1px solid var(--line);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:border-color .13s}
+  .lang-menu button{text-align:left;padding:9px 12px;border:0;background:transparent;color:var(--text);border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+  .lang-menu button:hover{background:var(--surface-2)}.lang-menu button.on{background:var(--accent);color:#fff}
+  .glogin{height:40px;padding:0 15px;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:border-color .13s}
   .glogin:hover{border-color:var(--accent)}
-  .glogin .g{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;
-    font-family:"Manrope";font-weight:800;color:#4285F4;font-size:11px}
+  .glogin .g{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Manrope";font-weight:800;color:#4285F4;font-size:11px}
   @media(max-width:680px){.glogin .txt{display:none}.glogin{padding:0 11px}}
 
-  /* 사이드바 */
-  aside{position:fixed;top:var(--header);left:0;bottom:0;width:var(--sidebar-w);z-index:30;background:var(--sidebar);
-    border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 30px;transition:transform .22s ease}
+  aside{position:fixed;top:var(--header);left:0;bottom:0;width:var(--sidebar-w);z-index:30;background:var(--sidebar);border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 30px;transition:transform .22s ease}
   aside::-webkit-scrollbar{width:6px}
   .navsec{display:flex;flex-direction:column;gap:2px;padding:6px 0}
   .navsec+.navsec{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
-  .nav{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;border:0;width:100%;
-    background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;transition:all .12s}
+  .nav{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;border:0;width:100%;background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;transition:all .12s}
   .nav .emo{width:22px;text-align:center;font-size:16px;flex:0 0 auto}
   .nav:hover{background:var(--surface);color:var(--text)}
   .nav.on{background:var(--surface);color:#fff;font-weight:700}
   .nav.on::before{content:"";position:absolute;left:0;width:3px;height:20px;background:var(--grad);border-radius:2px}
-  .nav:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-  /* 메인 */
   main{margin-left:var(--sidebar-w);margin-top:var(--header);padding:24px 28px 70px;transition:margin-left .22s ease}
-  body.collapsed aside{transform:translateX(-100%)}
-  body.collapsed main{margin-left:0}
+  body.collapsed aside{transform:translateX(-100%)}body.collapsed main{margin-left:0}
   .row{margin-bottom:32px}
   .row-head{display:flex;align-items:center;gap:9px;margin-bottom:15px}
   .row-head .bar{width:4px;height:19px;border-radius:2px;background:var(--grad)}
@@ -111,20 +77,15 @@
   .scroller{display:grid;grid-auto-flow:column;grid-auto-columns:162px;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
   .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}
 
-  /* 카드 */
-  .card{scroll-snap-align:start;border:0;padding:0;text-align:left;cursor:pointer;background:transparent;color:var(--text);
-    display:flex;flex-direction:column;gap:9px;transition:transform .16s ease}
+  .card{scroll-snap-align:start;border:0;padding:0;text-align:left;cursor:pointer;background:transparent;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:transform .16s ease}
   .card:hover{transform:translateY(-5px)}
-  .card:focus-visible{outline:none}
-  .card:focus-visible .thumb{outline:3px solid var(--accent);outline-offset:2px}
-  .thumb{position:relative;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;
-    font-size:48px;border:1px solid rgba(255,255,255,.07);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .card:focus-visible{outline:none}.card:focus-visible .thumb{outline:3px solid var(--accent);outline-offset:2px}
+  .thumb{position:relative;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;font-size:48px;border:1px solid rgba(255,255,255,.07);box-shadow:0 8px 20px rgba(0,0,0,.28)}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .thumb .ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,20,28,.5);opacity:0;transition:opacity .16s}
   .thumb .ov .pill{background:var(--grad);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(255,95,151,.42)}
   .card:hover .thumb .ov{opacity:1}
-  .badge{position:absolute;top:9px;left:9px;font-family:"Manrope";font-weight:800;font-size:10.5px;letter-spacing:.3px;
-    padding:4px 9px;border-radius:8px;color:#fff;backdrop-filter:blur(2px)}
+  .badge{position:absolute;top:9px;left:9px;font-family:"Manrope";font-weight:800;font-size:10.5px;letter-spacing:.3px;padding:4px 9px;border-radius:8px;color:#fff}
   .badge.hot{background:var(--accent)}.badge.new{background:#3ea6ff}.badge.top{background:var(--gold);color:#3a2a00}
   .card .info{padding:0 3px}
   .card .t{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -136,28 +97,27 @@
   @keyframes sp{to{transform:rotate(360deg)}}
 
   /* 상세 */
-  .detail{position:fixed;inset:0;z-index:60;background:rgba(12,12,16,.74);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:28px 20px}
+  .detail{position:fixed;inset:0;z-index:60;background:rgba(12,12,16,.78);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:26px 20px}
   .detail.show{display:block}
-  .detail-wrap{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 290px;gap:22px}
+  .detail-wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 280px;gap:22px}
   .d-main{min-width:0}
-  .crumb{color:var(--muted);font-size:13px;margin-bottom:12px;font-weight:500}
-  .crumb b{color:var(--accent)}
-  .stage{aspect-ratio:16/10;background:#0c0e12;border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line)}
+  .crumb{color:var(--muted);font-size:13px;margin-bottom:12px;font-weight:500}.crumb b{color:var(--accent)}
+  .stage{position:relative;aspect-ratio:16/10;background:#0c0e12;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
   .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .fs-btn{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:11px;background:rgba(18,20,26,.82);border:1px solid var(--line);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:border-color .13s}
+  .fs-btn:hover{border-color:var(--accent)}
   .d-title{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
   .d-title h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:24px;letter-spacing:-.4px}
   .d-title .share{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
   .d-title .share:hover{border-color:var(--accent)}
   .d-rating{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:18px}
-  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
-  .spec{background:var(--surface);padding:12px 15px}
-  .spec .k{color:var(--muted);font-size:11.5px;margin-bottom:3px}
-  .spec .v{font-weight:600;font-size:13.5px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+  .spec{background:var(--surface);padding:12px 15px}.spec .k{color:var(--muted);font-size:11.5px;margin-bottom:3px}.spec .v{font-weight:600;font-size:13.5px}
+  .block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .block h3{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .block p{color:var(--muted);font-size:14px;line-height:1.7;white-space:pre-line}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
   .tags .tag{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12.5px}
-  .about{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-  .about h3{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:16px;margin-bottom:8px}
-  .about p{color:var(--muted);font-size:14px;line-height:1.7}
   .d-side{display:flex;flex-direction:column;gap:11px}
   .d-side h3{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:15px}
   .mini{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:8px;cursor:pointer;width:100%;text-align:left;color:var(--text);transition:border-color .13s}
@@ -168,7 +128,6 @@
   .mini .mr{color:var(--gold);font-size:12px;margin-top:2px}
   .d-close{position:fixed;top:14px;right:16px;z-index:61;width:42px;height:42px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:19px;cursor:pointer;display:none;align-items:center;justify-content:center}
   .d-close:hover{border-color:var(--accent)}
-  @media(max-width:820px){.detail-wrap{grid-template-columns:1fr}.d-side{flex-direction:row;overflow-x:auto;padding-bottom:6px}.d-side h3{display:none}.mini{flex:0 0 220px}}
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .25s;z-index:80}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -179,9 +138,27 @@
     body.nav-open aside{transform:translateX(0)}
     main{margin-left:0}
     .scdim{position:fixed;inset:var(--header) 0 0;background:rgba(0,0,0,.5);z-index:29}
-    body.nav-open .scdim{display:block}}
-  @media(max-width:560px){main{padding:18px 16px 60px}.scroller{grid-auto-columns:140px}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.thumb{font-size:40px}}
+    body.nav-open .scdim{display:block}
+    .detail-wrap{grid-template-columns:1fr}
+    .d-side{flex-direction:row;overflow-x:auto;padding-bottom:6px}.d-side h3{display:none}.mini{flex:0 0 220px}
+    .stage{aspect-ratio:auto;height:60vh}
+  }
+  /* 모바일: 큰 썸네일 2열 + 헤더 낮춤 */
+  @media(max-width:560px){
+    :root{--header:66px}
+    .brand-logo{height:48px}
+    main{padding:16px 14px 60px}
+    .row-head h2{font-size:18px}
+    .scroller{grid-auto-columns:43vw;gap:12px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:13px}
+    .thumb{font-size:44px}
+    .card .t{font-size:14px}
+    .detail{padding:0}
+    .detail-wrap{gap:14px}
+    .d-main{background:var(--bg);padding:14px 14px 0}
+    .stage{height:64vh;border-radius:0 0 16px 16px}
+    .d-close{top:auto;bottom:16px}
+  }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -195,42 +172,30 @@
     <div class="lang">
       <button class="lang-btn" id="langBtn">🌐 <span id="langCur">KR</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-l="ko">🇰🇷 한국어</button>
-        <button data-l="en">🇺🇸 English</button>
-        <button data-l="ja">🇯🇵 日本語</button>
+        <button data-l="ko">🇰🇷 한국어</button><button data-l="en">🇺🇸 English</button><button data-l="ja">🇯🇵 日本語</button>
       </div>
     </div>
     <button class="glogin" id="glogin"><span class="g">G</span><span class="txt" id="loginTxt"></span></button>
   </div>
 </header>
 
-<aside id="aside" aria-label="categories">
-  <div class="navsec" id="navMain"></div>
-  <div class="navsec" id="navGenre"></div>
-</aside>
+<aside id="aside" aria-label="categories"><div class="navsec" id="navMain"></div><div class="navsec" id="navGenre"></div></aside>
 <div class="scdim" id="scdim"></div>
-
 <main id="main"></main>
 
 <button class="d-close" id="dClose" aria-label="close">✕</button>
 <div class="detail" id="detail" role="dialog" aria-modal="true">
-  <div class="detail-wrap">
-    <div class="d-main" id="dMain"></div>
-    <div class="d-side"><h3 id="sideTitle"></h3><div id="dSide"></div></div>
-  </div>
+  <div class="detail-wrap"><div class="d-main" id="dMain"></div><div class="d-side"><h3 id="sideTitle"></h3><div id="dSide"></div></div></div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== 게임 피드 (여기만 바꾸면 게임 목록이 바뀜) ===== */
-const FEED_URL='https://gamemonetize.com/feed.php?format=0&num=50&page=1';
+const FEED_URL='https://gamemonetize.com/feed.php?format=0&num=200&page=1';
 
-/* ===== i18n ===== */
 const DICT={
-  ko:{search:'게임 및 카테고리 검색…',login:'구글로 로그인',continue:'계속 플레이하기',recommend:'당신을 위한 추천',featured:'추천 게임',fresh:'새로운 게임',next:'다음 게임 플레이',rating:'평점',share:'공유',category:'카테고리',orient:'방향성',platform:'플랫폼',platV:'브라우저 (PC·모바일)',orientS:' 방향',about:'게임 소개',hot:'인기',new:'NEW',play:'▶ 플레이',empty:'이 카테고리에 게임이 없어요 🕹️',search_r:'검색',loading:'게임 불러오는 중…',loginToast:'구글 로그인은 다음 단계에서 연결할게요 🔧',feedErr:'피드 연결 실패 — 기본 게임으로 표시 중'},
-  en:{search:'Search games & categories…',login:'Sign in',continue:'Continue Playing',recommend:'For You',featured:'Featured',fresh:'New Games',next:'Play Next',rating:'Rating',share:'Share',category:'Category',orient:'Orientation',platform:'Platform',platV:'Browser (PC·Mobile)',orientS:'',about:'About',hot:'HOT',new:'NEW',play:'▶ Play',empty:'No games in this category 🕹️',search_r:'Search',loading:'Loading games…',loginToast:'Google sign-in will be wired up next 🔧',feedErr:'Feed failed — showing default games'},
-  ja:{search:'ゲーム・カテゴリを検索…',login:'ログイン',continue:'プレイを続ける',recommend:'あなたへのおすすめ',featured:'おすすめ',fresh:'新着ゲーム',next:'次のゲーム',rating:'評価',share:'共有',category:'カテゴリ',orient:'向き',platform:'プラットフォーム',platV:'ブラウザ (PC・モバイル)',orientS:'',about:'ゲーム紹介',hot:'人気',new:'NEW',play:'▶ プレイ',empty:'このカテゴリにはゲームがありません 🕹️',search_r:'検索',loading:'ゲームを読み込み中…',loginToast:'Googleログインは次のステップで接続します 🔧',feedErr:'フィード取得失敗 — デフォルト表示中'},
+  ko:{search:'게임 및 카테고리 검색…',login:'구글로 로그인',continue:'계속 플레이하기',recommend:'당신을 위한 추천',featured:'추천 게임',fresh:'새로운 게임',next:'다음 게임 플레이',rating:'평점',share:'공유',category:'카테고리',orient:'방향성',platform:'플랫폼',platV:'브라우저 (PC·모바일)',orientS:' 방향',about:'게임 소개',howto:'게임 방법',hot:'인기',new:'NEW',top:'TOP',play:'▶ 플레이',empty:'이 카테고리에 게임이 없어요 🕹️',search_r:'검색',loading:'게임 불러오는 중…',loginToast:'구글 로그인은 다음 단계에서 연결할게요 🔧',feedErr:'피드 연결 실패 — 기본 게임으로 표시 중',fs:'전체화면'},
+  en:{search:'Search games & categories…',login:'Sign in',continue:'Continue Playing',recommend:'For You',featured:'Featured',fresh:'New Games',next:'Play Next',rating:'Rating',share:'Share',category:'Category',orient:'Orientation',platform:'Platform',platV:'Browser (PC·Mobile)',orientS:'',about:'About',howto:'How to Play',hot:'HOT',new:'NEW',top:'TOP',play:'▶ Play',empty:'No games in this category 🕹️',search_r:'Search',loading:'Loading games…',loginToast:'Google sign-in will be wired up next 🔧',feedErr:'Feed failed — showing default games',fs:'Fullscreen'},
+  ja:{search:'ゲーム・カテゴリを検索…',login:'ログイン',continue:'プレイを続ける',recommend:'あなたへのおすすめ',featured:'おすすめ',fresh:'新着ゲーム',next:'次のゲーム',rating:'評価',share:'共有',category:'カテゴリ',orient:'向き',platform:'プラットフォーム',platV:'ブラウザ (PC・モバイル)',orientS:'',about:'ゲーム紹介',howto:'遊び方',hot:'人気',new:'NEW',top:'TOP',play:'▶ プレイ',empty:'このカテゴリにはゲームがありません 🕹️',search_r:'検索',loading:'ゲームを読み込み中…',loginToast:'Googleログインは次のステップで接続します 🔧',feedErr:'フィード取得失敗 — デフォルト表示中',fs:'全画面'},
 };
 let L='ko';const t=k=>DICT[L][k];
 
@@ -251,80 +216,53 @@ const NAV_GENRE=[
   {id:'clicker',emo:'👆',t:{ko:'클리커',en:'Clicker',ja:'クリッカー'}},
   {id:'board',emo:'♟️',t:{ko:'보드',en:'Board',ja:'ボード'}},
   {id:'word',emo:'🔤',t:{ko:'단어',en:'Word',ja:'ワード'}},
-  {id:'multi',emo:'👥',t:{ko:'멀티플레이',en:'Multiplayer',ja:'マルチ'}},
+  {id:'multi',emo:'👥',t:{ko:'2인용·멀티',en:'2P·Multi',ja:'2人·マルチ'}},
 ];
-const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade'};
+const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action'};
 const GENRE_EMOJI={action:'⚡',puzzle:'🧩',arcade:'🕹️',shoot:'🎯',sports:'⚽',drive:'🚗',adv:'🧭',clicker:'👆',board:'♟️',word:'🔤',multi:'👥'};
 
-/* 피드가 안 될 때 대체용 (일부만) */
 const BAKED=[
  {id:'82702',title:'Freight',url:'https://html5.gamemonetize.co/bzurcjmddtj7xub90bf9puihzlj68i6v/',category:'Puzzle',thumb:'https://img.gamemonetize.com/bzurcjmddtj7xub90bf9puihzlj68i6v/512x384.jpg',width:'1920',height:'1080',description:'A puzzle navigation game.',instructions:'Use mouse to play'},
  {id:'82618',title:'SkyHop!',url:'https://html5.gamemonetize.co/lf6epuc15f2gnwxjvkk1l78cpdo68krb/',category:'Hypercasual',thumb:'https://img.gamemonetize.com/lf6epuc15f2gnwxjvkk1l78cpdo68krb/512x384.jpg',width:'800',height:'600',description:'Endless jumping game.',instructions:'Move with the mouse'},
- {id:'81777',title:'Bear Go Home',url:'https://html5.gamemonetize.co/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/',category:'Puzzle',thumb:'https://img.gamemonetize.com/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/512x384.jpg',width:'1920',height:'1080',description:'Help the bear get home.',instructions:'Use mouse to play'},
  {id:'82689',title:'Zombie Siege',url:'https://html5.gamemonetize.co/tark0i208v8u3vh634f5k7p2xffftwgv/',category:'Shooting',thumb:'https://img.gamemonetize.com/tark0i208v8u3vh634f5k7p2xffftwgv/512x384.jpg',width:'720',height:'1280',description:'Survive the undead city.',instructions:'WASD to move, auto-fire'},
  {id:'82622',title:'Cut Rope 2026',url:'https://html5.gamemonetize.co/2qpybsxdlf0qf86l3t5w4rpkohmvrw73/',category:'Clicker',thumb:'https://img.gamemonetize.com/2qpybsxdlf0qf86l3t5w4rpkohmvrw73/512x384.jpg',width:'750',height:'1334',description:'Cut the rope, feed Om Nom.',instructions:'Cut the rope'},
  {id:'82563',title:'Mountain Bike Xtreme',url:'https://html5.gamemonetize.co/zyhebe7h94bxl7ig0gw7mcesn9tst3bm/',category:'Racing',thumb:'https://img.gamemonetize.com/zyhebe7h94bxl7ig0gw7mcesn9tst3bm/512x384.jpg',width:'800',height:'600',description:'2D mountain biking.',instructions:'Arrows to ride'},
+ {id:'81777',title:'Bear Go Home',url:'https://html5.gamemonetize.co/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/',category:'Puzzle',thumb:'https://img.gamemonetize.com/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/512x384.jpg',width:'1920',height:'1080',description:'Help the bear get home.',instructions:'Use mouse to play'},
 ];
 
-/* ===== 유틸 ===== */
 const $=s=>document.querySelector(s);
 let GAMES=[], activeNav='home';
 const genreLabel=id=>(NAV_GENRE.find(x=>x.id===id)?.t[L])||id;
 function hashId(s){let h=0;for(let i=0;i<(''+s).length;i++)h=(h*31+(''+s).charCodeAt(i))>>>0;return h;}
+function clean(s){return (s||'').replace(/&amp;/g,'&').replace(/&mdash;|&ndash;| mdash | ndash /g,'—').replace(/&rsquo;|&#39;/g,"'").replace(/&hellip;/g,'…').replace(/&rarr;| rarr /g,'→').replace(/&larr;| larr /g,'←').replace(/ uarr /g,'↑').replace(/ darr /g,'↓').replace(/ middot /g,' · ').replace(/&bull;| bull /g,'• ').replace(/ zwj /g,' ').replace(/&zwj;/g,'').replace(/\s+/g,' ').trim();}
 function mapItem(it,i){
   const w=+it.width||1,h=+it.height||1, gid=CATMAP[it.category]||'arcade';
-  return {id:it.id,title:(it.title||'').replace(/\s+/g,' ').trim(),url:it.url,thumb:it.thumb,
-    genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',orient:w>=h?'가로':'세로',
-    tags:(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,6),
-    desc:(it.description||'').replace(/&mdash;/g,'—').replace(/&amp;/g,'&').replace(/&hellip;/g,'…').trim(),
-    rating:(8+(hashId(it.id)%16)/10),  /* 플레이스홀더 평점 (나중에 실제 시스템으로 교체) */
-    new:i<6, hot:i%8===3};
+  return {id:it.id,title:clean(it.title),url:it.url,thumb:it.thumb,genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
+    orient:w>=h?'가로':'세로',tags:(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,6),
+    desc:clean(it.description),howto:clean(it.instructions),rating:(8+(hashId(it.id)%16)/10),new:i<8,hot:i%9===4,top:i%13===6};
 }
 
-/* ===== 로드 ===== */
 function showLoading(){$('#main').innerHTML=`<div class="loading"><span class="spin"></span>${t('loading')}</div>`;}
 async function loadGames(){
   showLoading();
-  try{
-    const r=await fetch(FEED_URL);
-    const data=await r.json();
-    if(!Array.isArray(data)||!data.length) throw new Error('empty');
-    GAMES=data.map(mapItem);
-  }catch(e){
-    GAMES=BAKED.map(mapItem);
-    toast(t('feedErr'));
-  }
+  try{const r=await fetch(FEED_URL);const data=await r.json();
+    if(!Array.isArray(data)||!data.length)throw 0;GAMES=data.map(mapItem);}
+  catch(e){GAMES=BAKED.map(mapItem);toast(t('feedErr'));}
   routeNav(activeNav);
 }
 
-/* ===== 렌더 ===== */
 function cardHTML(g){
-  const badge=g.hot?`<span class="badge hot">${t('hot')}</span>`:g.new?`<span class="badge new">${t('new')}</span>`:'';
-  return `<button class="card" data-id="${g.id}">
-    <div class="thumb" style="background:var(--surface)">
-      ${g.thumb?`<img src="${g.thumb}" alt="${g.title}" loading="lazy" onerror="this.remove()">`:''}
-      ${badge}<span>${g.emoji}</span>
-      <span class="ov"><span class="pill">${t('play')}</span></span>
-    </div>
-    <div class="info"><div class="t">${g.title}</div>
-      <div class="rate"><span class="star">★</span> ${g.rating.toFixed(1)} <span style="opacity:.6">· ${genreLabel(g.genre)}</span></div>
-    </div></button>`;
+  const badge=g.hot?`<span class="badge hot">${t('hot')}</span>`:g.new?`<span class="badge new">${t('new')}</span>`:g.top?`<span class="badge top">${t('top')}</span>`:'';
+  return `<button class="card" data-id="${g.id}"><div class="thumb" style="background:var(--surface)">${g.thumb?`<img src="${g.thumb}" alt="${g.title}" loading="lazy" onerror="this.remove()">`:''}${badge}<span>${g.emoji}</span><span class="ov"><span class="pill">${t('play')}</span></span></div><div class="info"><div class="t">${g.title}</div><div class="rate"><span class="star">★</span> ${g.rating.toFixed(1)} <span style="opacity:.6">· ${genreLabel(g.genre)}</span></div></div></button>`;
 }
 function navBtn(item){return `<button class="nav ${item.id===activeNav?'on':''}" data-nav="${item.id}"><span class="emo">${item.emo}</span><span>${item.t[L]}</span></button>`;}
 function renderNav(){
-  $('#navMain').innerHTML=NAV_MAIN.map(navBtn).join('');
-  $('#navGenre').innerHTML=NAV_GENRE.map(navBtn).join('');
-  document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{
-    activeNav=b.dataset.nav;document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.nav===activeNav));
-    document.body.classList.remove('nav-open');$('#q').value='';routeNav(activeNav);window.scrollTo({top:0});});
+  $('#navMain').innerHTML=NAV_MAIN.map(navBtn).join('');$('#navGenre').innerHTML=NAV_GENRE.map(navBtn).join('');
+  document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{activeNav=b.dataset.nav;document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.nav===activeNav));document.body.classList.remove('nav-open');$('#q').value='';routeNav(activeNav);window.scrollTo({top:0});});
 }
 function rowHTML(title,games){return games.length?`<section class="row"><div class="row-head"><span class="bar"></span><h2>${title}</h2><span class="chev">›</span></div><div class="scroller">${games.map(cardHTML).join('')}</div></section>`:'';}
 function renderHome(){
-  $('#main').innerHTML=
-    rowHTML(t('continue'),GAMES.slice(0,10))+
-    rowHTML(t('recommend'),GAMES.slice(10,24))+
-    rowHTML(t('featured'),GAMES.filter(g=>g.hot).slice(0,12))+
-    rowHTML(t('fresh'),GAMES.slice(0,12));
+  $('#main').innerHTML=rowHTML(t('continue'),GAMES.slice(0,12))+rowHTML(t('recommend'),GAMES.slice(12,30))+rowHTML(t('featured'),GAMES.filter(g=>g.hot).slice(0,14))+rowHTML(t('fresh'),GAMES.slice(0,14));
   bindCards();
 }
 function renderGrid(title,games){
@@ -335,49 +273,48 @@ function routeNav(id){
   if(!GAMES.length){showLoading();return;}
   const genre=NAV_GENRE.find(x=>x.id===id);
   if(id==='home')return renderHome();
-  if(id==='new')return renderGrid(NAV_MAIN[1].t[L],GAMES.filter(g=>g.new).length?GAMES.filter(g=>g.new):GAMES.slice(0,18));
+  if(id==='new')return renderGrid(NAV_MAIN[1].t[L],GAMES.filter(g=>g.new).length?GAMES.filter(g=>g.new):GAMES.slice(0,24));
   if(id==='hot')return renderGrid(NAV_MAIN[2].t[L],GAMES.filter(g=>g.hot));
   if(genre)return renderGrid(genre.t[L],GAMES.filter(g=>g.genre===id));
-  renderGrid(NAV_MAIN.find(x=>x.id===id)?.t[L]||'…',[]);  /* 순위표 등 → 다음 단계 */
+  renderGrid(NAV_MAIN.find(x=>x.id===id)?.t[L]||'…',[]);
 }
 function bindCards(){document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));}
 
 $('#q').addEventListener('input',e=>{const s=e.target.value.trim().toLowerCase();if(!s)return routeNav(activeNav);
   renderGrid(`${t('search_r')}: "${e.target.value}"`,GAMES.filter(g=>g.title.toLowerCase().includes(s)||genreLabel(g.genre).toLowerCase().includes(s)));});
 
-/* ===== 상세 ===== */
 function spec(k,v){return `<div class="spec"><div class="k">${k}</div><div class="v">${v}</div></div>`;}
+function goFS(){const el=document.getElementById('stage');if(!el)return;const f=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitEnterFullscreen||el.msRequestFullscreen;if(f)try{f.call(el);}catch(e){}}
 function openDetail(id){
   const g=GAMES.find(x=>x.id===id);if(!g)return;
-  const stage=`<div class="stage"><iframe src="${g.url}" allow="autoplay; fullscreen; gamepad" allowfullscreen scrolling="no"></iframe></div>`;
-  const others=GAMES.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,6);
-  $('#dMain').innerHTML=`<div class="crumb">🎮 <b>${genreLabel(g.genre)}</b> › ${g.title}</div>${stage}
+  $('#dMain').innerHTML=`<div class="crumb">🎮 <b>${genreLabel(g.genre)}</b> › ${g.title}</div>
+    <div class="stage" id="stage"><iframe src="${g.url}" allow="autoplay; fullscreen; gamepad" allowfullscreen scrolling="no"></iframe><button class="fs-btn" id="fsBtn" title="${t('fs')}" aria-label="${t('fs')}">⛶</button></div>
     <div class="d-title"><h1>${g.title}</h1><button class="share" onclick="toast('${t('share')} ✓')">↗ ${t('share')}</button></div>
     <div class="d-rating">★ ${g.rating.toFixed(1)} <span style="color:var(--muted);font-weight:400">/ ${t('rating')}</span></div>
     <div class="specs">${spec(t('category'),genreLabel(g.genre))}${spec(t('orient'),g.orient+t('orientS'))}${spec(t('platform'),t('platV'))}</div>
-    ${g.desc?`<div class="about"><h3>${t('about')}</h3><p>${g.desc}</p></div>`:''}
+    ${g.howto?`<div class="block"><h3>🎮 ${t('howto')}</h3><p>${g.howto}</p></div>`:''}
+    ${g.desc?`<div class="block"><h3>📖 ${t('about')}</h3><p>${g.desc}</p></div>`:''}
     ${g.tags.length?`<div class="tags">${g.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`:''}`;
   $('#sideTitle').textContent=t('next');
+  const others=GAMES.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,8);
   $('#dSide').innerHTML=others.map(o=>`<button class="mini" data-id="${o.id}"><div class="mthumb">${o.thumb?`<img src="${o.thumb}" onerror="this.remove()" alt="">`:`<span>${o.emoji}</span>`}</div><div><div class="mt">${o.title}</div><div class="mr">★ ${o.rating.toFixed(1)}</div></div></button>`).join('');
   $('#dSide').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{openDetail(m.dataset.id);$('#detail').scrollTop=0;});
+  const fs=document.getElementById('fsBtn');if(fs)fs.onclick=goFS;
   $('#detail').classList.add('show');$('#dClose').style.display='flex';document.body.style.overflow='hidden';$('#detail').scrollTop=0;
 }
 function closeDetail(){$('#detail').classList.remove('show');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';}
 $('#dClose').onclick=closeDetail;$('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('show'))closeDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('show')&&!document.fullscreenElement)closeDetail();});
 
-/* ===== 기타 ===== */
 $('#burger').onclick=()=>{window.innerWidth<=900?document.body.classList.toggle('nav-open'):document.body.classList.toggle('collapsed');};
 $('#scdim').onclick=()=>document.body.classList.remove('nav-open');
 let tT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2200);}
 $('#glogin').onclick=()=>toast(t('loginToast'));
 $('#langBtn').onclick=e=>{e.stopPropagation();$('#langMenu').classList.toggle('show');};
 document.addEventListener('click',()=>$('#langMenu').classList.remove('show'));
-$('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];
-  $('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
+$('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
 function applyLang(){document.documentElement.lang=L;$('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');renderNav();routeNav(activeNav);}
 
-/* ===== 시작 ===== */
 renderNav();$('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');
 $('#langMenu').querySelector('[data-l="ko"]').classList.add('on');
 loadGames();
