@@ -3,8 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CoCo Games · 코코게임즈</title>
-<meta name="description" content="설치 없이 브라우저에서 바로! 액션·퍼즐·아케이드·2인용 무료 게임 포털, 코코게임즈.">
+<title>CoCo Games · 코코게임즈 — 무료 온라인 게임 포털</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 즐기는 무료 온라인 게임 포털, 코코게임즈(CoCo Games). 액션·퍼즐·아케이드·슈팅·2인용 등 200개 이상의 HTML5 게임을 무료로 플레이하세요.">
+<meta name="keywords" content="무료게임, 온라인게임, 브라우저게임, HTML5게임, 코코게임즈, CoCo Games, 액션게임, 퍼즐게임, 아케이드, 2인용게임">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1c1f26">
+<link rel="canonical" href="https://coco-games.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoCo Games">
+<meta property="og:title" content="CoCo Games · 코코게임즈 — 무료 온라인 게임 포털">
+<meta property="og:description" content="설치 없이 브라우저에서 바로! 200개 이상의 무료 HTML5 게임을 즐겨보세요.">
+<meta property="og:url" content="https://coco-games.com/">
+<meta property="og:image" content="https://coco-games.com/coco-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoCo Games · 코코게임즈">
+<meta name="twitter:description" content="설치 없이 브라우저에서 바로! 200개 이상의 무료 HTML5 게임.">
+<meta name="twitter:image" content="https://coco-games.com/coco-logo.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
 <!-- ============================================================
   CoCo Games (코코게임즈) — v5
@@ -109,6 +124,23 @@
   .stage.max{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border-radius:0;aspect-ratio:auto;border:0}
   .stage.max .fs-btn{bottom:auto;top:14px;right:14px;background:rgba(18,20,26,.9)}
   body.fs-on .d-close{display:none !important}
+  /* 소개글 / 상세 콘텐츠 / 푸터 */
+  .intro{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:28px}
+  .intro h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:19px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .intro h1::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--grad)}
+  .intro p{color:var(--muted);font-size:14px;line-height:1.75}
+  ul.feat{list-style:none;display:flex;flex-direction:column;gap:7px}
+  ul.feat li{color:var(--muted);font-size:14px;line-height:1.6;padding-left:20px;position:relative}
+  ul.feat li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .faq-q{font-weight:700;font-size:14px;margin-top:12px}
+  .faq-q:first-child{margin-top:0}
+  .faq-a{color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
+  footer.site{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 10px;color:var(--muted)}
+  footer.site .fwrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:12px}
+  footer.site .fbrand{font-family:"Manrope";font-weight:800;color:var(--text);font-size:15px}
+  footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+  footer.site a:hover{color:var(--accent)}
+  footer.site .fcopy{font-size:12.5px;opacity:.8}
   .d-title{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
   .d-title h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:24px;letter-spacing:-.4px}
   .d-title .share{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
@@ -191,6 +223,18 @@
 <aside id="aside" aria-label="categories"><div class="navsec" id="navMain"></div><div class="navsec" id="navGenre"></div></aside>
 <div class="scdim" id="scdim"></div>
 <main id="main"></main>
+<footer class="site"><div class="wrap" style="max-width:1240px;margin:0 auto;padding:0 28px">
+  <div class="fwrap">
+    <span class="fbrand">CoCo Games</span>
+    <a href="/about.html" id="fAbout">소개</a>
+    <a href="/privacy.html" id="fPrivacy">개인정보처리방침</a>
+    <a href="/terms.html" id="fTerms">이용약관</a>
+    <a href="/contact.html" id="fContact">문의</a>
+    <a href="/dmca.html" id="fDmca">DMCA</a>
+  </div>
+  <div class="fcopy" id="fDesc">설치 없이 즐기는 무료 온라인 게임 포털</div>
+  <div class="fcopy">© 2026 CoCo Games. All rights reserved.</div>
+</div></footer>
 
 <button class="d-close" id="dClose" aria-label="close">✕</button>
 <div class="detail" id="detail" role="dialog" aria-modal="true">
@@ -229,6 +273,49 @@ const NAV_GENRE=[
 ];
 const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action'};
 const GENRE_EMOJI={action:'⚡',puzzle:'🧩',arcade:'🕹️',shoot:'🎯',sports:'⚽',drive:'🚗',adv:'🧭',clicker:'👆',board:'♟️',word:'🔤',multi:'👥'};
+
+/* ===== 소개글 · 푸터 · 상세 콘텐츠 (3개국어) ===== */
+const CT={
+  ko:{
+    introTitle:'코코게임즈에 오신 걸 환영합니다',
+    intro:'코코게임즈(CoCo Games)는 설치나 회원가입 없이 브라우저에서 바로 즐기는 무료 온라인 게임 포털입니다. 액션, 퍼즐, 아케이드, 슈팅, 레이싱, 2인용까지 200개가 넘는 HTML5 게임을 PC와 모바일 어디서나 무료로 플레이할 수 있어요. 모든 게임은 다운로드 없이 클릭 한 번으로 실행되며, 새로운 게임이 꾸준히 추가됩니다. 심심한 순간을 재미로 바꿔줄 오늘의 게임을 만나보세요.',
+    secFeatures:'주요 특징', secTips:'플레이 팁', secFaq:'자주 묻는 질문',
+    footAbout:'소개', footPrivacy:'개인정보처리방침', footTerms:'이용약관', footContact:'문의', footDmca:'DMCA',
+    footDesc:'설치 없이 즐기는 무료 온라인 게임 포털',
+    feat:g=>[`설치·회원가입 없이 브라우저에서 바로 실행`,`PC와 모바일 모두 지원 (반응형 · 전체화면 플레이)`,`${g.cat} 장르의 무료 HTML5 게임`,`언제든 다시 플레이 가능, 100% 무료`],
+    tips:g=>[`처음이라면 천천히 조작에 익숙해진 뒤 속도를 올려보세요.`,`오른쪽 아래 전체화면(⛶) 버튼을 누르면 더 크게 즐길 수 있어요.`,`모바일에서는 화면을 가로로 돌리면 더 편한 게임도 있어요.`],
+    faq:g=>[[`${g.title}은(는) 무료인가요?`,`네, 코코게임즈의 모든 게임은 100% 무료이며 다운로드가 필요 없습니다.`],[`설치나 회원가입이 필요한가요?`,`아니요. 브라우저에서 클릭만 하면 바로 플레이할 수 있습니다.`],[`모바일에서도 되나요?`,`네, 스마트폰·태블릿 브라우저에서도 플레이할 수 있습니다.`]],
+  },
+  en:{
+    introTitle:'Welcome to CoCo Games',
+    intro:'CoCo Games is a free online games portal you can play right in your browser — no install, no sign-up. Enjoy 200+ free HTML5 games across action, puzzle, arcade, shooting, racing and 2-player categories, on both desktop and mobile. Every game runs instantly with a single click, and new titles are added regularly. Turn a boring moment into fun with today\'s pick.',
+    secFeatures:'Features', secTips:'Tips', secFaq:'FAQ',
+    footAbout:'About', footPrivacy:'Privacy Policy', footTerms:'Terms', footContact:'Contact', footDmca:'DMCA',
+    footDesc:'Free online games, no install needed',
+    feat:g=>[`Instant play in your browser — no install or sign-up`,`Works on desktop and mobile (responsive · fullscreen)`,`A free HTML5 game in the ${g.cat} category`,`Replay anytime, 100% free`],
+    tips:g=>[`If it's your first time, get used to the controls before speeding up.`,`Tap the fullscreen (⛶) button at the bottom-right for a bigger view.`,`On mobile, some games play better in landscape orientation.`],
+    faq:g=>[[`Is ${g.title} free?`,`Yes, every game on CoCo Games is 100% free with no downloads.`],[`Do I need to install or sign up?`,`No. Just click and play directly in your browser.`],[`Does it work on mobile?`,`Yes, you can play on phone and tablet browsers.`]],
+  },
+  ja:{
+    introTitle:'CoCo Games へようこそ',
+    intro:'CoCo Games（ココゲームズ）は、インストールも会員登録も不要で、ブラウザですぐに遊べる無料オンラインゲームポータルです。アクション・パズル・アーケード・シューティング・レース・2人用など200以上のHTML5ゲームを、PCでもスマホでも無料でプレイできます。すべてのゲームはクリック一つで起動し、新作も続々追加中。退屈な時間を楽しさに変える今日のゲームを見つけてください。',
+    secFeatures:'特徴', secTips:'プレイのコツ', secFaq:'よくある質問',
+    footAbout:'紹介', footPrivacy:'プライバシーポリシー', footTerms:'利用規約', footContact:'お問い合わせ', footDmca:'DMCA',
+    footDesc:'インストール不要の無料オンラインゲーム',
+    feat:g=>[`インストール・登録なしでブラウザですぐプレイ`,`PC・スマホ対応（レスポンシブ・全画面）`,`${g.cat}ジャンルの無料HTML5ゲーム`,`いつでも再プレイ可能、100%無料`],
+    tips:g=>[`初めての場合は操作に慣れてからスピードを上げましょう。`,`右下の全画面（⛶）ボタンで大きく遊べます。`,`スマホでは横向きにすると遊びやすいゲームもあります。`],
+    faq:g=>[[`${g.title}は無料ですか？`,`はい、CoCo Gamesのすべてのゲームは100%無料でダウンロード不要です。`],[`インストールや登録は必要ですか？`,`いいえ。ブラウザでクリックするだけですぐ遊べます。`],[`スマホでもできますか？`,`はい、スマホ・タブレットのブラウザでプレイできます。`]],
+  },
+};
+const ct=k=>CT[L][k];
+function gameContent(g){
+  const feats=CT[L].feat(g).map(x=>`<li>${x}</li>`).join('');
+  const tips=CT[L].tips(g).map(x=>`<li>${x}</li>`).join('');
+  const faq=CT[L].faq(g).map(([q,a])=>`<div class="faq-q">Q. ${q}</div><div class="faq-a">${a}</div>`).join('');
+  return `<div class="block"><h3>✨ ${ct('secFeatures')}</h3><ul class="feat">${feats}</ul></div>
+    <div class="block"><h3>💡 ${ct('secTips')}</h3><ul class="feat">${tips}</ul></div>
+    <div class="block"><h3>❓ ${ct('secFaq')}</h3>${faq}</div>`;
+}
 
 const BAKED=[
  {id:'82702',title:'Freight',url:'https://html5.gamemonetize.co/bzurcjmddtj7xub90bf9puihzlj68i6v/',category:'Puzzle',thumb:'https://img.gamemonetize.com/bzurcjmddtj7xub90bf9puihzlj68i6v/512x384.jpg',width:'1920',height:'1080',description:'A puzzle navigation game.',instructions:'Use mouse to play'},
@@ -271,7 +358,6 @@ function renderNav(){
 }
 function rowHTML(title,games){return games.length?`<section class="row"><div class="row-head"><span class="bar"></span><h2>${title}</h2><span class="chev">›</span></div><div class="scroller">${games.map(cardHTML).join('')}</div></section>`:'';}
 function renderHome(){
-  // 겹침 없이 4개 목록으로 분배
   const hot=GAMES.filter(g=>g.hot);
   const used=new Set(hot.map(g=>g.id));
   const rest=GAMES.filter(g=>!used.has(g.id));
@@ -279,10 +365,11 @@ function renderHome(){
   const featured=GAMES.filter(g=>!used.has(g.id)).slice(0,14); featured.forEach(g=>used.add(g.id));
   const fresh=GAMES.filter(g=>!used.has(g.id)).slice(0,14);
   $('#main').innerHTML=
-    rowHTML(NAV_MAIN[2].t[L],hot.slice(0,14))+   // 인기 게임
-    rowHTML(t('recommend'),forYou)+              // 당신을 위한 추천
-    rowHTML(t('featured'),featured)+             // 추천 게임
-    rowHTML(t('fresh'),fresh);                   // 새로운 게임
+    `<section class="intro"><h1>${ct('introTitle')}</h1><p>${ct('intro')}</p></section>`+
+    rowHTML(NAV_MAIN[2].t[L],hot.slice(0,14))+
+    rowHTML(t('recommend'),forYou)+
+    rowHTML(t('featured'),featured)+
+    rowHTML(t('fresh'),fresh);
   bindCards();
 }
 function renderGrid(title,games){
@@ -321,10 +408,11 @@ function openDetail(id){
     <div class="specs">${spec(t('category'),genreLabel(g.genre))}${spec(t('orient'),g.orient+t('orientS'))}${spec(t('platform'),t('platV'))}</div>
     ${g.howto?`<div class="block"><h3>🎮 ${t('howto')}</h3><p>${g.howto}</p></div>`:''}
     ${g.desc?`<div class="block"><h3>📖 ${t('about')}</h3><p>${g.desc}</p></div>`:''}
-    ${g.tags.length?`<div class="tags">${g.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`:''}`;
+    ${g.tags.length?`<div class="tags">${g.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`:''}
+    ${gameContent(g)}`;
   $('#sideTitle').textContent=t('next');
   const others=GAMES.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,8);
-  $('#dSide').innerHTML=others.map(o=>`<button class="mini" data-id="${o.id}"><div class="mthumb">${o.thumb?`<img src="${o.thumb}" onerror="this.remove()" alt="">`:`<span>${o.emoji}</span>`}</div><div><div class="mt">${o.title}</div><div class="mr">★ ${o.rating.toFixed(1)}</div></div></button>`).join('');
+  $('#dSide').innerHTML=others.map(o=>`<button class="mini" data-id="${o.id}"><div class="mthumb">${o.thumb?`<img src="${o.thumb}" onerror="this.remove()" alt="${o.title}">`:`<span>${o.emoji}</span>`}</div><div><div class="mt">${o.title}</div><div class="mr">★ ${o.rating.toFixed(1)}</div></div></button>`).join('');
   $('#dSide').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{openDetail(m.dataset.id);$('#detail').scrollTop=0;});
   const fs=document.getElementById('fsBtn');if(fs)fs.onclick=goFS;
   $('#detail').classList.add('show');$('#dClose').style.display='flex';document.body.style.overflow='hidden';$('#detail').scrollTop=0;
@@ -340,10 +428,26 @@ $('#glogin').onclick=()=>toast(t('loginToast'));
 $('#langBtn').onclick=e=>{e.stopPropagation();$('#langMenu').classList.toggle('show');};
 document.addEventListener('click',()=>$('#langMenu').classList.remove('show'));
 $('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
-function applyLang(){document.documentElement.lang=L;$('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');renderNav();routeNav(activeNav);}
+function applyLang(){
+  document.documentElement.lang=L;
+  $('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');
+  // 푸터 다국어
+  $('#fAbout').textContent=ct('footAbout');$('#fPrivacy').textContent=ct('footPrivacy');
+  $('#fTerms').textContent=ct('footTerms');$('#fContact').textContent=ct('footContact');
+  $('#fDmca').textContent=ct('footDmca');$('#fDesc').textContent=ct('footDesc');
+  renderNav();routeNav(activeNav);
+}
 
-renderNav();$('#q').placeholder=t('search');$('#loginTxt').textContent=t('login');
-$('#langMenu').querySelector('[data-l="ko"]').classList.add('on');
+/* 방문자 국가/브라우저 언어 자동 감지 → 언어 자동 선택 (수동 전환 가능) */
+(function detectLang(){
+  const nav=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+  if(nav.startsWith('ko'))L='ko';
+  else if(nav.startsWith('ja'))L='ja';
+  else L='en';  // 그 외 국가는 영어
+})();
+$('#langCur').textContent={ko:'KR',en:'EN',ja:'JP'}[L];
+$('#langMenu').querySelector('[data-l="'+L+'"]').classList.add('on');
+renderNav();applyLang();
 loadGames();
 </script>
 </body>
