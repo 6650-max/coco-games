@@ -108,6 +108,7 @@
   .fs-btn:hover{border-color:var(--accent)}
   .stage.max{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border-radius:0;aspect-ratio:auto;border:0}
   .stage.max .fs-btn{bottom:auto;top:14px;right:14px;background:rgba(18,20,26,.9)}
+  body.fs-on .d-close{display:none !important}
   .d-title{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
   .d-title h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:24px;letter-spacing:-.4px}
   .d-title .share{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
@@ -156,9 +157,10 @@
     main{padding:16px 13px 60px}
     .row-head h2{font-size:18px}
     /* 큰 썸네일 2열 (가로 스크롤 X) — 제목 2줄까지 */
-    .scroller{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);grid-auto-columns:unset;overflow:visible;gap:14px}
+    .scroller{display:grid !important;grid-auto-flow:row;grid-template-columns:repeat(2,1fr);grid-auto-columns:auto;overflow:visible;gap:14px}
     .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-    .thumb{font-size:46px}
+    .card{width:100%}
+    .thumb{width:100%;font-size:46px}
     .card .t{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;min-height:2.5em}
     .detail{padding:0}
     .detail-wrap{gap:14px}
@@ -294,8 +296,8 @@ function spec(k,v){return `<div class="spec"><div class="k">${k}</div><div class
 function goFS(){
   const el=document.getElementById('stage');if(!el)return;
   const on=el.classList.toggle('max');
+  document.body.classList.toggle('fs-on',on);
   const btn=document.getElementById('fsBtn');if(btn)btn.textContent=on?'✕':'⛶';
-  // 데스크탑은 네이티브 전체화면도 시도(가능하면), 모바일/iOS는 위 CSS 커버로 처리
   if(on){const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)try{f.call(el);}catch(e){}}
   else{if(document.fullscreenElement){try{document.exitFullscreen();}catch(e){}}}
 }
@@ -316,7 +318,7 @@ function openDetail(id){
   const fs=document.getElementById('fsBtn');if(fs)fs.onclick=goFS;
   $('#detail').classList.add('show');$('#dClose').style.display='flex';document.body.style.overflow='hidden';$('#detail').scrollTop=0;
 }
-function closeDetail(){$('#detail').classList.remove('show');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';}
+function closeDetail(){$('#detail').classList.remove('show');document.body.classList.remove('fs-on');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';}
 $('#dClose').onclick=closeDetail;$('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('show')&&!document.fullscreenElement)closeDetail();});
 
