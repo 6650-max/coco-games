@@ -271,7 +271,18 @@ function renderNav(){
 }
 function rowHTML(title,games){return games.length?`<section class="row"><div class="row-head"><span class="bar"></span><h2>${title}</h2><span class="chev">›</span></div><div class="scroller">${games.map(cardHTML).join('')}</div></section>`:'';}
 function renderHome(){
-  $('#main').innerHTML=rowHTML(t('continue'),GAMES.slice(0,12))+rowHTML(t('recommend'),GAMES.slice(12,30))+rowHTML(t('featured'),GAMES.filter(g=>g.hot).slice(0,14))+rowHTML(t('fresh'),GAMES.slice(0,14));
+  // 겹침 없이 4개 목록으로 분배
+  const hot=GAMES.filter(g=>g.hot);
+  const used=new Set(hot.map(g=>g.id));
+  const rest=GAMES.filter(g=>!used.has(g.id));
+  const forYou=rest.slice(0,14);       forYou.forEach(g=>used.add(g.id));
+  const featured=GAMES.filter(g=>!used.has(g.id)).slice(0,14); featured.forEach(g=>used.add(g.id));
+  const fresh=GAMES.filter(g=>!used.has(g.id)).slice(0,14);
+  $('#main').innerHTML=
+    rowHTML(NAV_MAIN[2].t[L],hot.slice(0,14))+   // 인기 게임
+    rowHTML(t('recommend'),forYou)+              // 당신을 위한 추천
+    rowHTML(t('featured'),featured)+             // 추천 게임
+    rowHTML(t('fresh'),fresh);                   // 새로운 게임
   bindCards();
 }
 function renderGrid(title,games){
