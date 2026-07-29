@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoCo Games · 코코게임즈 — 무료 온라인·플래시 게임 포털</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 즐기는 무료 온라인 게임 포털, 코코게임즈(CoCo Games). 플래시게임 감성의 캐주얼 게임부터 액션·퍼즐·아케이드·슈팅·2인용까지 200개 이상의 무료 HTML5 게임을 무료로 플레이하세요.">
+<meta name="keywords" content="무료게임, 무료 온라인게임, 플래시게임, 무료 플래시게임, 브라우저게임, HTML5게임, 코코게임즈, CoCo Games, 액션게임, 퍼즐게임, 아케이드게임, 2인용게임, 온라인게임">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1c1f26">
+<link rel="canonical" href="https://coco-games.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoCo Games">
+<meta property="og:title" content="CoCo Games · 코코게임즈 — 무료 온라인·플래시 게임 포털">
+<meta property="og:description" content="설치 없이 브라우저에서 바로! 플래시게임 감성부터 최신 캐주얼까지, 200개 이상의 무료 온라인 게임을 즐겨보세요.">
+<meta property="og:url" content="https://coco-games.com/">
+<meta property="og:image" content="https://coco-games.com/coco-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoCo Games · 코코게임즈 — 무료 온라인·플래시 게임">
+<meta name="twitter:description" content="설치 없이 브라우저에서 바로! 200개 이상의 무료 온라인·플래시 게임.">
+<meta name="twitter:image" content="https://coco-games.com/coco-logo.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5689268134386043" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://coco-games.com/#website",
+      "url": "https://coco-games.com/",
+      "name": "CoCo Games",
+      "description": "무료 온라인·플래시 게임 포털",
+      "inLanguage": ["ko","en","ja","id","vi","th"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://coco-games.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://coco-games.com/#org",
+      "name": "CoCo Games",
+      "url": "https://coco-games.com/",
+      "logo": "https://coco-games.com/icon-512.png"
+    }
+  ]
+}
+</script>
+
+<!-- ============================================================
+  CoCo Games (코코게임즈) — v5
+  · 게임은 FEED_URL 에서 자동 로딩 (지금 200개)
+  · 게임 더/덜: FEED_URL 의 num=200 숫자만 바꾸면 됨
+  · 런처: 전체화면 버튼(⛶) 지원 (모바일에서 크게 플레이)
+  · 게임 방법(instructions) 표시 추가
+  · 모바일: 큰 썸네일 2열
+  · 제목/설명 번역 → 도메인 + 번역 단계에서 (지금은 원문)
+  · index.html 과 coco-logo.png 를 같은 폴더에 함께 배포
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#1c1f26;--bg-2:#23262e;--sidebar:#14161c;--surface:#2a2d36;--surface-2:#393d48;--line:#3a3e48;
+    --text:#f2f0f4;--muted:#a49faa;--accent:#ff5f97;--accent-d:#ec4c84;--accent-2:#ffb03a;--aqua:#38cdd6;--gold:#ffc94d;
+    --grad:linear-gradient(120deg,var(--accent),var(--accent-2));
+    --sidebar-w:230px;--header:88px;--radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans KR",system-ui,sans-serif;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:radial-gradient(1100px 560px at 82% -12%, rgba(255,176,58,.10), transparent 60%),radial-gradient(760px 420px at -5% 2%, rgba(255,95,151,.08), transparent 55%),linear-gradient(180deg,#20232b,#171920)}
+  button{font-family:inherit}
+  ::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#3c4757;border-radius:20px}::-webkit-scrollbar-track{background:transparent}
+
+  header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:40;display:flex;align-items:center;gap:16px;padding:0 18px;background:rgba(28,31,38,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .burger{width:36px;height:36px;border:0;background:transparent;color:var(--text);font-size:19px;cursor:pointer;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;transition:background .13s}
+  .burger:hover{background:var(--surface)}
+  .brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
+  .brand-logo{height:80px;width:auto;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
+  .search{flex:1;max-width:500px;margin:0 auto;position:relative}
+  .search input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);padding:0 42px 0 16px;font-size:14px;outline:none;transition:border-color .15s}
+  .search input:focus{border-color:var(--accent)}.search input::placeholder{color:var(--muted)}
+  .search .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .h-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .lang{position:relative}
+  .lang-btn{height:38px;padding:0 12px;font-size:13.5px;font-weight:700;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .13s}
+  .lang-btn:hover{border-color:var(--accent)}
+  .lang-menu{position:absolute;top:46px;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.4);z-index:50}
+  .lang-menu.show{display:flex}
+  .lang-menu button{text-align:left;padding:9px 12px;border:0;background:transparent;color:var(--text);border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+  .lang-menu button:hover{background:var(--surface-2)}.lang-menu button.on{background:var(--accent);color:#fff}
+  .glogin{height:40px;padding:0 15px;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:border-color .13s}
+  .glogin:hover{border-color:var(--accent)}
+  .glogin .g{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Manrope";font-weight:800;color:#4285F4;font-size:11px}
+  @media(max-width:680px){.glogin .txt{display:none}.glogin{padding:0 11px}}
+
+  aside{position:fixed;top:var(--header);left:0;bottom:0;width:var(--sidebar-w);z-index:30;background:var(--sidebar);border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 30px;transition:transform .22s ease}
+  aside::-webkit-scrollbar{width:6px}
+  .navsec{display:flex;flex-direction:column;gap:2px;padding:6px 0}
+  .navsec+.navsec{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+  .nav{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;border:0;width:100%;background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;transition:all .12s}
+  .nav .emo{width:22px;text-align:center;font-size:16px;flex:0 0 auto}
+  .nav:hover{background:var(--surface);color:var(--text)}
+  .nav.on{background:var(--surface);color:#fff;font-weight:700}
+  .nav.on::before{content:"";position:absolute;left:0;width:3px;height:20px;background:var(--grad);border-radius:2px}
+
+  main{margin-left:var(--sidebar-w);margin-top:var(--header);padding:24px 28px 70px;transition:margin-left .22s ease}
+  body.collapsed aside{transform:translateX(-100%)}body.collapsed main{margin-left:0}
+  .row{margin-bottom:32px}
+  .row-head{display:flex;align-items:center;gap:9px;margin-bottom:15px}
+  .row-head .bar{width:4px;height:19px;border-radius:2px;background:var(--grad)}
+  .row-head h2{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .row-head .chev{color:var(--muted);font-size:16px}
+  .scroller{display:grid;grid-auto-flow:column;grid-auto-columns:162px;gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}
+
+  .card{scroll-snap-align:start;min-width:0;border:0;padding:0;text-align:left;cursor:pointer;background:transparent;color:var(--text);display:flex;flex-direction:column;gap:9px;transition:transform .16s ease}
+  .card:hover{transform:translateY(-5px)}
+  .card:focus-visible{outline:none}.card:focus-visible .thumb{outline:3px solid var(--accent);outline-offset:2px}
+  .thumb{position:relative;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;font-size:48px;border:1px solid rgba(255,255,255,.07);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb .ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,20,28,.5);opacity:0;transition:opacity .16s}
+  .thumb .ov .pill{background:var(--grad);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(255,95,151,.42)}
+  .card:hover .thumb .ov{opacity:1}
+  .badge{position:absolute;top:9px;left:9px;font-family:"Manrope";font-weight:800;font-size:10.5px;letter-spacing:.3px;padding:4px 9px;border-radius:8px;color:#fff}
+  .badge.hot{background:var(--accent)}.badge.new{background:#3ea6ff}.badge.top{background:var(--gold);color:#3a2a00}
+  .card .info{padding:0 3px;min-width:0;overflow:hidden}
+  .card .t{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .rate{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;margin-top:3px}
+  .card .rate .star{color:var(--gold)}
+  .empty{color:var(--muted);padding:44px 4px;font-size:15px}
+  .loading{color:var(--muted);padding:60px 4px;font-size:15px;display:flex;align-items:center;gap:12px}
+  .spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* 상세 */
+  .detail{position:fixed;inset:0;z-index:60;background:rgba(12,12,16,.78);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:26px 20px}
+  .detail.show{display:block}
+  .detail-wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 280px;gap:22px}
+  .d-main{min-width:0}
+  .crumb{color:var(--muted);font-size:13px;margin-bottom:12px;font-weight:500}.crumb b{color:var(--accent)}
+  .stage{position:relative;aspect-ratio:16/10;background:#0c0e12;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .fs-btn{position:absolute;bottom:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:11px;background:rgba(18,20,26,.82);border:1px solid var(--line);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:border-color .13s}
+  .fs-btn:hover{border-color:var(--accent)}
+  .stage.max{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;border-radius:0;aspect-ratio:auto;border:0}
+  .stage.max .fs-btn{bottom:auto;top:14px;right:14px;background:rgba(18,20,26,.9)}
+  body.fs-on .d-close{display:none !important}
+  /* 소개글 / 상세 콘텐츠 / 푸터 */
+  .intro{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:28px}
+  .intro h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:19px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .intro h1::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--grad)}
+  .intro p{color:var(--muted);font-size:14px;line-height:1.75}
+  ul.feat{list-style:none;display:flex;flex-direction:column;gap:7px}
+  ul.feat li{color:var(--muted);font-size:14px;line-height:1.6;padding-left:20px;position:relative}
+  ul.feat li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .faq-q{font-weight:700;font-size:14px;margin-top:12px}
+  .faq-q:first-child{margin-top:0}
+  .faq-a{color:var(--muted);font-size:14px;line-height:1.6;margin-top:4px}
+  footer.site{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 10px;color:var(--muted)}
+  footer.site .fwrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:12px}
+  footer.site .fbrand{font-family:"Manrope";font-weight:800;color:var(--text);font-size:15px}
+  footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
+  footer.site a:hover{color:var(--accent)}
+  footer.site .fcopy{font-size:12.5px;opacity:.8}
+  .why{margin:38px 0 8px}
+  .why h2{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:20px;letter-spacing:-.3px;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .why h2::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--grad)}
+  .whygrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .whyc{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}
+  .whyc .wi{font-size:26px;margin-bottom:8px}
+  .whyc h3{font-family:"Manrope","Noto Sans KR";font-weight:700;font-size:15.5px;margin-bottom:5px}
+  .whyc p{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .d-title{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
+  .d-title h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:24px;letter-spacing:-.4px}
+  .d-title .share{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
+  .d-title .share:hover{border-color:var(--accent)}
+  .d-rating{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:18px}
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+  .spec{background:var(--surface);padding:12px 15px}.spec .k{color:var(--muted);font-size:11.5px;margin-bottom:3px}.spec .v{font-weight:600;font-size:13.5px}
+  .block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .block h3{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+  .block p{color:var(--muted);font-size:14px;line-height:1.7;white-space:pre-line}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .tags .tag{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12.5px}
+  .d-side{display:flex;flex-direction:column;gap:11px}
+  .d-side h3{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:15px}
+  .mini{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:8px;cursor:pointer;width:100%;text-align:left;color:var(--text);transition:border-color .13s}
+  .mini:hover{border-color:var(--accent)}
+  .mini .mthumb{width:54px;height:54px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;font-size:23px;overflow:hidden;position:relative;background:var(--surface-2)}
+  .mini .mthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mini .mt{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini .mr{color:var(--gold);font-size:12px;margin-top:2px}
+  .d-close{position:fixed;top:14px;right:16px;z-index:61;width:42px;height:42px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:19px;cursor:pointer;display:none;align-items:center;justify-content:center}
+  .d-close:hover{border-color:var(--accent)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .25s;z-index:80}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .scdim{display:none}
+  @media(max-width:900px){:root{--sidebar-w:0px}
+    aside{transform:translateX(-100%);width:230px}
+    body.nav-open aside{transform:translateX(0)}
+    main{margin-left:0}
+    .scdim{position:fixed;inset:var(--header) 0 0;background:rgba(0,0,0,.5);z-index:29}
+    body.nav-open .scdim{display:block}
+    .detail-wrap{grid-template-columns:1fr}
+    .d-side{flex-direction:row;overflow-x:auto;padding-bottom:6px}.d-side h3{display:none}.mini{flex:0 0 220px}
+    .stage{aspect-ratio:auto;height:60vh}
+  }
+  /* 모바일 */
+  @media(max-width:560px){
+    :root{--header:62px}
+    header{gap:8px;padding:0 10px}
+    .brand-logo{height:44px}
+    .search{max-width:none;min-width:0}
+    .glogin{display:none}          /* 로그인은 아직 미연결 → 모바일 헤더 공간 확보 (도메인 단계에서 복귀) */
+    .lang-btn{padding:0 10px}
+    main{padding:16px 13px 60px}
+    .row-head h2{font-size:18px}
+    /* 큰 썸네일 2열 (가로 스크롤 X) — 제목 2줄까지 */
+    .scroller{display:grid !important;grid-auto-flow:row;grid-template-columns:repeat(2,1fr);grid-auto-columns:auto;overflow:visible;gap:14px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{width:100%}
+    .thumb{width:100%;font-size:46px}
+    .card .t{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;min-height:2.5em}
+    .detail{padding:0}
+    .detail-wrap{gap:14px}
+    .d-main{background:var(--bg);padding:12px 13px 0}
+    .stage{height:66vh;border-radius:14px}
+    .d-close{top:auto;bottom:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="burger" id="burger" aria-label="menu">☰</button>
+  <a class="brand" href="/"><img src="coco-logo.png" alt="CoCo Games" class="brand-logo"></a>
+  <div class="search"><input id="q" type="search" aria-label="search"><span class="ic">🔍</span></div>
+  <div class="h-right">
+    <div class="lang">
+      <button class="lang-btn" id="langBtn">🌐 <span id="langCur">KR</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-l="en">🇺🇸 English</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button>
+        <button data-l="id">🇮🇩 Indonesia</button><button data-l="vi">🇻🇳 Tiếng Việt</button><button data-l="th">🇹🇭 ไทย</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<aside id="aside" aria-label="categories"><div class="navsec" id="navMain"></div><div class="navsec" id="navGenre"></div></aside>
+<div class="scdim" id="scdim"></div>
+<main id="main"></main>
+<footer class="site"><div class="wrap" style="max-width:1240px;margin:0 auto;padding:0 28px">
+  <div class="fwrap">
+    <span class="fbrand">CoCo Games</span>
+    <a href="/about.html" id="fAbout">소개</a>
+    <a href="/privacy.html" id="fPrivacy">개인정보처리방침</a>
+    <a href="/terms.html" id="fTerms">이용약관</a>
+    <a href="/contact.html" id="fContact">문의</a>
+    <a href="/dmca.html" id="fDmca">DMCA</a>
+  </div>
+  <div class="fcopy" id="fDesc">설치 없이 즐기는 무료 온라인 게임 포털</div>
+  <div class="fcopy">© 2026 CoCo Games. All rights reserved.</div>
+</div></footer>
+
+<button class="d-close" id="dClose" aria-label="close">✕</button>
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+  <div class="detail-wrap"><div class="d-main" id="dMain"></div><div class="d-side"><h3 id="sideTitle"></h3><div id="dSide"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 게임 피드 (GamePix 메인 + GameMonetize 합침) ===== */
+const FEED_GAMEPIX='https://feeds.gamepix.com/v2/json?sid=5A8O5&pagination=96&page=1';
+const FEED_MONETIZE='https://gamemonetize.com/feed.php?format=0&num=200&page=1';
+
+const DICT={
+  ko:{search:'게임 및 카테고리 검색…',login:'구글로 로그인',continue:'계속 플레이하기',recommend:'당신을 위한 추천',featured:'추천 게임',fresh:'새로운 게임',next:'다음 게임 플레이',rating:'평점',share:'공유',category:'카테고리',orient:'방향성',platform:'플랫폼',platV:'브라우저 (PC·모바일)',orientS:' 방향',about:'게임 소개',howto:'게임 방법',hot:'인기',new:'NEW',top:'TOP',play:'▶ 플레이',empty:'이 카테고리에 게임이 없어요 🕹️',search_r:'검색',loading:'게임 불러오는 중…',loginToast:'구글 로그인은 다음 단계에서 연결할게요 🔧',feedErr:'피드 연결 실패 — 기본 게임으로 표시 중',fs:'전체화면'},
+  en:{search:'Search games & categories…',login:'Sign in',continue:'Continue Playing',recommend:'For You',featured:'Featured',fresh:'New Games',next:'Play Next',rating:'Rating',share:'Share',category:'Category',orient:'Orientation',platform:'Platform',platV:'Browser (PC·Mobile)',orientS:'',about:'About',howto:'How to Play',hot:'HOT',new:'NEW',top:'TOP',play:'▶ Play',empty:'No games in this category 🕹️',search_r:'Search',loading:'Loading games…',loginToast:'Google sign-in will be wired up next 🔧',feedErr:'Feed failed — showing default games',fs:'Fullscreen'},
+  ja:{search:'ゲーム・カテゴリを検索…',login:'ログイン',continue:'プレイを続ける',recommend:'あなたへのおすすめ',featured:'おすすめ',fresh:'新着ゲーム',next:'次のゲーム',rating:'評価',share:'共有',category:'カテゴリ',orient:'向き',platform:'プラットフォーム',platV:'ブラウザ (PC・モバイル)',orientS:'',about:'ゲーム紹介',howto:'遊び方',hot:'人気',new:'NEW',top:'TOP',play:'▶ プレイ',empty:'このカテゴリにはゲームがありません 🕹️',search_r:'検索',loading:'ゲームを読み込み中…',loginToast:'Googleログインは次のステップで接続します 🔧',feedErr:'フィード取得失敗 — デフォルト表示中',fs:'全画面'},
+  id:{search:'Cari game & kategori…',login:'Masuk',continue:'Lanjut Bermain',recommend:'Untuk Anda',featured:'Unggulan',fresh:'Game Baru',next:'Main Berikutnya',rating:'Rating',share:'Bagikan',category:'Kategori',orient:'Orientasi',platform:'Platform',platV:'Browser (PC·Ponsel)',orientS:'',about:'Tentang',howto:'Cara Bermain',hot:'HOT',new:'BARU',top:'TOP',play:'▶ Main',empty:'Belum ada game di kategori ini 🕹️',search_r:'Cari',loading:'Memuat game…',loginToast:'Login Google akan disiapkan nanti 🔧',feedErr:'Feed gagal — menampilkan game default',fs:'Layar Penuh'},
+  vi:{search:'Tìm trò chơi & thể loại…',login:'Đăng nhập',continue:'Chơi Tiếp',recommend:'Dành Cho Bạn',featured:'Nổi Bật',fresh:'Trò Chơi Mới',next:'Chơi Tiếp Theo',rating:'Đánh giá',share:'Chia sẻ',category:'Thể loại',orient:'Hướng',platform:'Nền tảng',platV:'Trình duyệt (PC·Di động)',orientS:'',about:'Giới thiệu',howto:'Cách Chơi',hot:'HOT',new:'MỚI',top:'TOP',play:'▶ Chơi',empty:'Chưa có trò chơi trong thể loại này 🕹️',search_r:'Tìm',loading:'Đang tải trò chơi…',loginToast:'Đăng nhập Google sẽ được thêm sau 🔧',feedErr:'Lỗi feed — hiển thị trò chơi mặc định',fs:'Toàn màn hình'},
+  th:{search:'ค้นหาเกมและหมวดหมู่…',login:'เข้าสู่ระบบ',continue:'เล่นต่อ',recommend:'สำหรับคุณ',featured:'แนะนำ',fresh:'เกมใหม่',next:'เล่นเกมถัดไป',rating:'คะแนน',share:'แชร์',category:'หมวดหมู่',orient:'แนวการเล่น',platform:'แพลตฟอร์ม',platV:'เบราว์เซอร์ (PC·มือถือ)',orientS:'',about:'เกี่ยวกับ',howto:'วิธีเล่น',hot:'ฮอต',new:'ใหม่',top:'TOP',play:'▶ เล่น',empty:'ยังไม่มีเกมในหมวดนี้ 🕹️',search_r:'ค้นหา',loading:'กำลังโหลดเกม…',loginToast:'จะเพิ่มการเข้าสู่ระบบ Google ในภายหลัง 🔧',feedErr:'ฟีดล้มเหลว — แสดงเกมเริ่มต้น',fs:'เต็มจอ'},
+};
+let L='ko';const t=k=>DICT[L][k];
+
+const NAV_MAIN=[
+  {id:'home',emo:'🏠',t:{ko:'홈',en:'Home',ja:'ホーム',id:'Beranda',vi:'Trang chủ',th:'หน้าแรก'}},
+  {id:'new',emo:'✨',t:{ko:'신규 게임',en:'New',ja:'新着',id:'Baru',vi:'Mới',th:'ใหม่'}},
+  {id:'hot',emo:'🔥',t:{ko:'인기 게임',en:'Popular',ja:'人気',id:'Populer',vi:'Phổ biến',th:'ยอดนิยม'}},
+  {id:'rank',emo:'🏆',t:{ko:'순위표',en:'Leaderboard',ja:'ランキング',id:'Peringkat',vi:'Bảng xếp hạng',th:'อันดับ'}},
+];
+const NAV_GENRE=[
+  {id:'action',emo:'⚡',t:{ko:'액션',en:'Action',ja:'アクション',id:'Aksi',vi:'Hành động',th:'แอ็คชัน'}},
+  {id:'puzzle',emo:'🧩',t:{ko:'퍼즐',en:'Puzzle',ja:'パズル',id:'Teka-teki',vi:'Giải đố',th:'ปริศนา'}},
+  {id:'arcade',emo:'🕹️',t:{ko:'아케이드',en:'Arcade',ja:'アーケード',id:'Arkade',vi:'Arcade',th:'อาร์เคด'}},
+  {id:'shoot',emo:'🎯',t:{ko:'슈팅',en:'Shooting',ja:'シューティング',id:'Tembak',vi:'Bắn súng',th:'ยิง'}},
+  {id:'sports',emo:'⚽',t:{ko:'스포츠',en:'Sports',ja:'スポーツ',id:'Olahraga',vi:'Thể thao',th:'กีฬา'}},
+  {id:'drive',emo:'🚗',t:{ko:'운전',en:'Racing',ja:'レース',id:'Balap',vi:'Đua xe',th:'แข่งรถ'}},
+  {id:'adv',emo:'🧭',t:{ko:'어드벤처',en:'Adventure',ja:'アドベンチャー',id:'Petualangan',vi:'Phiêu lưu',th:'ผจญภัย'}},
+  {id:'clicker',emo:'👆',t:{ko:'클리커',en:'Clicker',ja:'クリッカー',id:'Clicker',vi:'Clicker',th:'คลิกเกอร์'}},
+  {id:'board',emo:'♟️',t:{ko:'보드',en:'Board',ja:'ボード',id:'Papan',vi:'Cờ bàn',th:'บอร์ด'}},
+  {id:'word',emo:'🔤',t:{ko:'단어',en:'Word',ja:'ワード',id:'Kata',vi:'Chữ',th:'คำศัพท์'}},
+  {id:'multi',emo:'👥',t:{ko:'2인용·멀티',en:'2P·Multi',ja:'2人·マルチ',id:'2 Pemain',vi:'2 Người',th:'2 คน'}},
+];
+const CATMAP={Adventure:'adv',Puzzle:'puzzle',Hypercasual:'arcade',Arcade:'arcade',Stickman:'action',Action:'action',Shooting:'shoot',Shooter:'shoot',Sports:'sports',Racing:'drive',Driving:'drive',Multiplayer:'multi',Clicker:'clicker',Board:'board',Word:'word',Simulation:'action',Strategy:'puzzle',Girls:'arcade',Boys:'action',Casual:'arcade',Cooking:'arcade',Match3:'puzzle','Match 3':'puzzle','Bubble Shooter':'puzzle',Bejeweled:'puzzle',Jigsaw:'puzzle',Mahjong:'puzzle',Solitaire:'board',Cards:'board',Casino:'board',Educational:'word',Quiz:'word',Music:'arcade','.IO':'multi',IO:'multi',Skill:'arcade'};
+const GENRE_EMOJI={action:'⚡',puzzle:'🧩',arcade:'🕹️',shoot:'🎯',sports:'⚽',drive:'🚗',adv:'🧭',clicker:'👆',board:'♟️',word:'🔤',multi:'👥'};
+
+/* ===== 소개글 · 푸터 · 상세 콘텐츠 (3개국어) ===== */
+const CT={
+  ko:{
+    introTitle:'코코게임즈에 오신 걸 환영합니다',
+    intro:'코코게임즈(CoCo Games)는 설치나 회원가입 없이 브라우저에서 바로 즐기는 무료 온라인 게임 포털입니다. 예전 플래시게임처럼 가볍게 즐기는 캐주얼 게임부터 액션, 퍼즐, 아케이드, 슈팅, 레이싱, 2인용까지 200개가 넘는 무료 HTML5 게임을 PC와 모바일 어디서나 플레이할 수 있어요. 모든 게임은 다운로드 없이 클릭 한 번으로 실행되며, 새로운 게임이 꾸준히 추가됩니다. 심심한 순간을 재미로 바꿔줄 오늘의 무료게임을 만나보세요.',
+    secFeatures:'주요 특징', secTips:'플레이 팁', secFaq:'자주 묻는 질문',
+    footAbout:'소개', footPrivacy:'개인정보처리방침', footTerms:'이용약관', footContact:'문의', footDmca:'DMCA',
+    footDesc:'설치 없이 즐기는 무료 온라인 게임 포털',
+    feat:g=>[`설치·회원가입 없이 브라우저에서 바로 실행`,`PC와 모바일 모두 지원 (반응형 · 전체화면 플레이)`,`${g.cat} 장르의 무료 HTML5 게임`,`언제든 다시 플레이 가능, 100% 무료`],
+    tips:g=>[`처음이라면 천천히 조작에 익숙해진 뒤 속도를 올려보세요.`,`오른쪽 아래 전체화면(⛶) 버튼을 누르면 더 크게 즐길 수 있어요.`,`모바일에서는 화면을 가로로 돌리면 더 편한 게임도 있어요.`],
+    faq:g=>[[`${g.title}은(는) 무료인가요?`,`네, 코코게임즈의 모든 게임은 100% 무료이며 다운로드가 필요 없습니다.`],[`설치나 회원가입이 필요한가요?`,`아니요. 브라우저에서 클릭만 하면 바로 플레이할 수 있습니다.`],[`모바일에서도 되나요?`,`네, 스마트폰·태블릿 브라우저에서도 플레이할 수 있습니다.`]],
+  },
+  en:{
+    introTitle:'Play Free Online Games — No Download',
+    intro:'CoCo Games is a free online games portal you can play right in your browser — no install, no sign-up. Enjoy 200+ free HTML5 games across action, puzzle, arcade, shooting, racing and 2-player categories, on both desktop and mobile. Every game runs instantly with a single click, and new titles are added regularly. Turn a boring moment into fun with today\'s pick.',
+    secFeatures:'Features', secTips:'Tips', secFaq:'FAQ',
+    footAbout:'About', footPrivacy:'Privacy Policy', footTerms:'Terms', footContact:'Contact', footDmca:'DMCA',
+    footDesc:'Free online games, no install needed',
+    feat:g=>[`Instant play in your browser — no install or sign-up`,`Works on desktop and mobile (responsive · fullscreen)`,`A free HTML5 game in the ${g.cat} category`,`Replay anytime, 100% free`],
+    tips:g=>[`If it's your first time, get used to the controls before speeding up.`,`Tap the fullscreen (⛶) button at the bottom-right for a bigger view.`,`On mobile, some games play better in landscape orientation.`],
+    faq:g=>[[`Is ${g.title} free?`,`Yes, every game on CoCo Games is 100% free with no downloads.`],[`Do I need to install or sign up?`,`No. Just click and play directly in your browser.`],[`Does it work on mobile?`,`Yes, you can play on phone and tablet browsers.`]],
+  },
+  ja:{
+    introTitle:'CoCo Games へようこそ',
+    intro:'CoCo Games（ココゲームズ）は、インストールも会員登録も不要で、ブラウザですぐに遊べる無料オンラインゲームポータルです。アクション・パズル・アーケード・シューティング・レース・2人用など200以上のHTML5ゲームを、PCでもスマホでも無料でプレイできます。すべてのゲームはクリック一つで起動し、新作も続々追加中。退屈な時間を楽しさに変える今日のゲームを見つけてください。',
+    secFeatures:'特徴', secTips:'プレイのコツ', secFaq:'よくある質問',
+    footAbout:'紹介', footPrivacy:'プライバシーポリシー', footTerms:'利用規約', footContact:'お問い合わせ', footDmca:'DMCA',
+    footDesc:'インストール不要の無料オンラインゲーム',
+    feat:g=>[`インストール・登録なしでブラウザですぐプレイ`,`PC・スマホ対応（レスポンシブ・全画面）`,`${g.cat}ジャンルの無料HTML5ゲーム`,`いつでも再プレイ可能、100%無料`],
+    tips:g=>[`初めての場合は操作に慣れてからスピードを上げましょう。`,`右下の全画面（⛶）ボタンで大きく遊べます。`,`スマホでは横向きにすると遊びやすいゲームもあります。`],
+    faq:g=>[[`${g.title}は無料ですか？`,`はい、CoCo Gamesのすべてのゲームは100%無料でダウンロード不要です。`],[`インストールや登録は必要ですか？`,`いいえ。ブラウザでクリックするだけですぐ遊べます。`],[`スマホでもできますか？`,`はい、スマホ・タブレットのブラウザでプレイできます。`]],
+  },
+  id:{
+    introTitle:'Selamat datang di CoCo Games',
+    intro:'CoCo Games adalah portal game online gratis yang bisa langsung kamu mainkan di browser — tanpa instal, tanpa daftar. Nikmati 200+ game HTML5 gratis dari kategori aksi, teka-teki, arkade, tembak, balap hingga 2 pemain, baik di desktop maupun ponsel. Setiap game langsung jalan dengan satu klik, dan game baru terus ditambahkan. Ubah waktu bosanmu jadi seru dengan pilihan hari ini.',
+    secFeatures:'Fitur', secTips:'Tips', secFaq:'FAQ',
+    footAbout:'Tentang', footPrivacy:'Kebijakan Privasi', footTerms:'Ketentuan', footContact:'Kontak', footDmca:'DMCA',
+    footDesc:'Game online gratis, tanpa instal',
+    feat:g=>[`Langsung main di browser — tanpa instal atau daftar`,`Bisa di desktop dan ponsel (responsif · layar penuh)`,`Game HTML5 gratis kategori ${g.cat}`,`Main kapan saja, 100% gratis`],
+    tips:g=>[`Jika pertama kali, biasakan kontrol dulu sebelum mempercepat.`,`Tekan tombol layar penuh (⛶) di kanan bawah untuk tampilan lebih besar.`,`Di ponsel, beberapa game lebih enak dimainkan dalam mode lanskap.`],
+    faq:g=>[[`Apakah ${g.title} gratis?`,`Ya, semua game di CoCo Games 100% gratis tanpa unduhan.`],[`Perlu instal atau daftar?`,`Tidak. Cukup klik dan mainkan langsung di browser.`],[`Bisa di ponsel?`,`Ya, bisa dimainkan di browser ponsel dan tablet.`]],
+  },
+  vi:{
+    introTitle:'Chào mừng đến với CoCo Games',
+    intro:'CoCo Games là cổng trò chơi trực tuyến miễn phí bạn có thể chơi ngay trên trình duyệt — không cài đặt, không đăng ký. Thưởng thức hơn 200 trò chơi HTML5 miễn phí thuộc các thể loại hành động, giải đố, arcade, bắn súng, đua xe và 2 người, trên cả máy tính lẫn di động. Mọi trò chơi khởi động chỉ với một cú nhấp, và trò chơi mới liên tục được thêm vào. Biến những phút giây nhàm chán thành niềm vui với lựa chọn hôm nay.',
+    secFeatures:'Tính năng', secTips:'Mẹo', secFaq:'Câu hỏi thường gặp',
+    footAbout:'Giới thiệu', footPrivacy:'Chính sách bảo mật', footTerms:'Điều khoản', footContact:'Liên hệ', footDmca:'DMCA',
+    footDesc:'Trò chơi trực tuyến miễn phí, không cần cài đặt',
+    feat:g=>[`Chơi ngay trên trình duyệt — không cài đặt hay đăng ký`,`Hoạt động trên máy tính và di động (đáp ứng · toàn màn hình)`,`Trò chơi HTML5 miễn phí thể loại ${g.cat}`,`Chơi mọi lúc, 100% miễn phí`],
+    tips:g=>[`Nếu chơi lần đầu, hãy làm quen điều khiển trước khi tăng tốc.`,`Nhấn nút toàn màn hình (⛶) ở góc dưới bên phải để xem lớn hơn.`,`Trên di động, một số trò chơi hợp với chế độ ngang hơn.`],
+    faq:g=>[[`${g.title} có miễn phí không?`,`Có, mọi trò chơi trên CoCo Games đều miễn phí 100% và không cần tải.`],[`Có cần cài đặt hay đăng ký không?`,`Không. Chỉ cần nhấp và chơi ngay trên trình duyệt.`],[`Có chơi được trên di động không?`,`Có, bạn có thể chơi trên trình duyệt điện thoại và máy tính bảng.`]],
+  },
+  th:{
+    introTitle:'ยินดีต้อนรับสู่ CoCo Games',
+    intro:'CoCo Games คือพอร์ทัลเกมออนไลน์ฟรีที่คุณเล่นได้ทันทีบนเบราว์เซอร์ — ไม่ต้องติดตั้ง ไม่ต้องสมัคร เพลิดเพลินกับเกม HTML5 ฟรีกว่า 200 เกม ทั้งแอ็คชัน ปริศนา อาร์เคด ยิง แข่งรถ และ 2 ผู้เล่น ทั้งบนคอมพิวเตอร์และมือถือ ทุกเกมเริ่มเล่นได้ด้วยคลิกเดียว และมีเกมใหม่เพิ่มอยู่เสมอ เปลี่ยนช่วงเวลาน่าเบื่อให้สนุกด้วยเกมของวันนี้',
+    secFeatures:'คุณสมบัติ', secTips:'เคล็ดลับ', secFaq:'คำถามที่พบบ่อย',
+    footAbout:'เกี่ยวกับ', footPrivacy:'นโยบายความเป็นส่วนตัว', footTerms:'ข้อกำหนด', footContact:'ติดต่อ', footDmca:'DMCA',
+    footDesc:'เกมออนไลน์ฟรี ไม่ต้องติดตั้ง',
+    feat:g=>[`เล่นได้ทันทีบนเบราว์เซอร์ — ไม่ต้องติดตั้งหรือสมัคร`,`รองรับทั้งคอมพิวเตอร์และมือถือ (responsive · เต็มจอ)`,`เกม HTML5 ฟรีหมวด ${g.cat}`,`เล่นได้ทุกเมื่อ ฟรี 100%`],
+    tips:g=>[`หากเล่นครั้งแรก ให้คุ้นเคยกับการควบคุมก่อนเพิ่มความเร็ว`,`กดปุ่มเต็มจอ (⛶) มุมขวาล่างเพื่อดูภาพใหญ่ขึ้น`,`บนมือถือ บางเกมเล่นในแนวนอนจะสะดวกกว่า`],
+    faq:g=>[[`${g.title} เล่นฟรีไหม?`,`ใช่ ทุกเกมบน CoCo Games ฟรี 100% ไม่ต้องดาวน์โหลด`],[`ต้องติดตั้งหรือสมัครไหม?`,`ไม่ต้อง แค่คลิกแล้วเล่นได้เลยบนเบราว์เซอร์`],[`เล่นบนมือถือได้ไหม?`,`ได้ เล่นบนเบราว์เซอร์มือถือและแท็บเล็ตได้`]],
+  },
+};
+const ct=k=>CT[L][k];
+const WHY={
+  ko:{title:'왜 코코게임즈인가',items:[['⚡','즉시 플레이','클릭 한 번이면 바로 시작, 로딩 기다림 최소.'],['⬇️','무설치','다운로드·설치 없이 브라우저에서 그대로.'],['📱','모바일 최적화','PC와 스마트폰 어디서나 편하게.'],['🛡️','안전한 게임','정식 배급 게임만 모아 안심하고 플레이.'],['🎮','수백 개 무료게임','매일 새로 추가되는 다양한 장르.']]},
+  en:{title:'Why CoCo Games',items:[['⚡','Play Instantly','One click and you\'re in — minimal loading.'],['⬇️','No Download','Runs right in your browser, nothing to install.'],['📱','Mobile Friendly','Play on desktop or phone, anywhere.'],['🛡️','Safe Games','Only licensed titles, play with peace of mind.'],['🎮','Hundreds of Free Games','New games added regularly across genres.']]},
+  ja:{title:'なぜCoCo Games？',items:[['⚡','すぐプレイ','クリック一つで開始、待ち時間も最小。'],['⬇️','インストール不要','ブラウザでそのまま、何も入れない。'],['📱','モバイル対応','PCでもスマホでもどこでも。'],['🛡️','安全なゲーム','正規配信のゲームのみで安心。'],['🎮','数百の無料ゲーム','毎日追加、豊富なジャンル。']]},
+  id:{title:'Kenapa CoCo Games',items:[['⚡','Main Instan','Satu klik langsung main, loading minimal.'],['⬇️','Tanpa Unduh','Jalan di browser, tak perlu instal.'],['📱','Ramah Ponsel','Main di desktop atau ponsel, di mana saja.'],['🛡️','Game Aman','Hanya game berlisensi, main dengan tenang.'],['🎮','Ratusan Game Gratis','Game baru ditambah rutin, banyak genre.']]},
+  vi:{title:'Vì Sao Chọn CoCo Games',items:[['⚡','Chơi Ngay','Một cú nhấp là vào, tải tối thiểu.'],['⬇️','Không Tải Về','Chạy ngay trên trình duyệt, không cài đặt.'],['📱','Thân Thiện Di Động','Chơi trên máy tính hay điện thoại, mọi nơi.'],['🛡️','Trò Chơi An Toàn','Chỉ game có bản quyền, yên tâm chơi.'],['🎮','Hàng Trăm Game Miễn Phí','Thêm game mới thường xuyên, nhiều thể loại.']]},
+  th:{title:'ทำไมต้อง CoCo Games',items:[['⚡','เล่นทันที','คลิกเดียวเริ่มเลย โหลดน้อยที่สุด.'],['⬇️','ไม่ต้องติดตั้ง','เล่นบนเบราว์เซอร์ ไม่ต้องลงอะไร.'],['📱','รองรับมือถือ','เล่นบนคอมหรือมือถือ ทุกที่.'],['🛡️','เกมปลอดภัย','เฉพาะเกมลิขสิทธิ์ เล่นได้สบายใจ.'],['🎮','เกมฟรีนับร้อย','เพิ่มเกมใหม่สม่ำเสมอ หลายแนว.']]},
+};
+function gameContent(g){
+  const feats=CT[L].feat(g).map(x=>`<li>${x}</li>`).join('');
+  const tips=CT[L].tips(g).map(x=>`<li>${x}</li>`).join('');
+  const faq=CT[L].faq(g).map(([q,a])=>`<div class="faq-q">Q. ${q}</div><div class="faq-a">${a}</div>`).join('');
+  return `<div class="block"><h3>✨ ${ct('secFeatures')}</h3><ul class="feat">${feats}</ul></div>
+    <div class="block"><h3>💡 ${ct('secTips')}</h3><ul class="feat">${tips}</ul></div>
+    <div class="block"><h3>❓ ${ct('secFaq')}</h3>${faq}</div>`;
+}
+
+const BAKED=[
+ {id:'82702',title:'Freight',url:'https://html5.gamemonetize.co/bzurcjmddtj7xub90bf9puihzlj68i6v/',category:'Puzzle',thumb:'https://img.gamemonetize.com/bzurcjmddtj7xub90bf9puihzlj68i6v/512x384.jpg',width:'1920',height:'1080',description:'A puzzle navigation game.',instructions:'Use mouse to play'},
+ {id:'82618',title:'SkyHop!',url:'https://html5.gamemonetize.co/lf6epuc15f2gnwxjvkk1l78cpdo68krb/',category:'Hypercasual',thumb:'https://img.gamemonetize.com/lf6epuc15f2gnwxjvkk1l78cpdo68krb/512x384.jpg',width:'800',height:'600',description:'Endless jumping game.',instructions:'Move with the mouse'},
+ {id:'82689',title:'Zombie Siege',url:'https://html5.gamemonetize.co/tark0i208v8u3vh634f5k7p2xffftwgv/',category:'Shooting',thumb:'https://img.gamemonetize.com/tark0i208v8u3vh634f5k7p2xffftwgv/512x384.jpg',width:'720',height:'1280',description:'Survive the undead city.',instructions:'WASD to move, auto-fire'},
+ {id:'82622',title:'Cut Rope 2026',url:'https://html5.gamemonetize.co/2qpybsxdlf0qf86l3t5w4rpkohmvrw73/',category:'Clicker',thumb:'https://img.gamemonetize.com/2qpybsxdlf0qf86l3t5w4rpkohmvrw73/512x384.jpg',width:'750',height:'1334',description:'Cut the rope, feed Om Nom.',instructions:'Cut the rope'},
+ {id:'82563',title:'Mountain Bike Xtreme',url:'https://html5.gamemonetize.co/zyhebe7h94bxl7ig0gw7mcesn9tst3bm/',category:'Racing',thumb:'https://img.gamemonetize.com/zyhebe7h94bxl7ig0gw7mcesn9tst3bm/512x384.jpg',width:'800',height:'600',description:'2D mountain biking.',instructions:'Arrows to ride'},
+ {id:'81777',title:'Bear Go Home',url:'https://html5.gamemonetize.co/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/',category:'Puzzle',thumb:'https://img.gamemonetize.com/7jvzazw0rfch8xt5yb9t4dqwvrfcnau0/512x384.jpg',width:'1920',height:'1080',description:'Help the bear get home.',instructions:'Use mouse to play'},
+];
+
+const $=s=>document.querySelector(s);
+let GAMES=[], activeNav='home';
+const genreLabel=id=>(NAV_GENRE.find(x=>x.id===id)?.t[L])||id;
+function hashId(s){let h=0;for(let i=0;i<(''+s).length;i++)h=(h*31+(''+s).charCodeAt(i))>>>0;return h;}
+function clean(s){return (s||'').replace(/&amp;/g,'&').replace(/&mdash;|&ndash;| mdash | ndash /g,'—').replace(/&rsquo;|&#39;/g,"'").replace(/&hellip;/g,'…').replace(/&rarr;| rarr /g,'→').replace(/&larr;| larr /g,'←').replace(/ uarr /g,'↑').replace(/ darr /g,'↓').replace(/ middot /g,' · ').replace(/&bull;| bull /g,'• ').replace(/ zwj /g,' ').replace(/&zwj;/g,'').replace(/\s+/g,' ').trim();}
+function mapItem(it,i){
+  const w=+it.width||1,h=+it.height||1, gid=CATMAP[it.category]||'arcade';
+  return {id:'gm_'+it.id,title:clean(it.title),url:it.url,thumb:it.thumb,genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
+    orient:w>=h?'가로':'세로',tags:(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,6),
+    desc:clean(it.description),howto:clean(it.instructions),rating:(8+(hashId(it.id)%16)/10),new:i<8,hot:i%9===4,top:i%13===6};
+}
+/* GamePix JSON Feed 매퍼 (quality_score를 실제 평점으로 사용) */
+function mapGamePix(it,i){
+  const gid=CATMAP[it.category]||'arcade';
+  const w=+it.width||1,h=+it.height||1;
+  const q=(typeof it.quality_score==='number')?it.quality_score:null;
+  return {id:'gp_'+(it.namespace||it.id||i),title:clean(it.title),
+    url:it.url,thumb:it.image||it.banner_image||'',genre:gid,emoji:GENRE_EMOJI[gid]||'🎮',
+    orient:it.orientation?(it.orientation==='portrait'?'세로':'가로'):(w>=h?'가로':'세로'),
+    tags:[],desc:clean(it.description||it.content_text||''),howto:'',
+    rating:q!=null?Math.max(7.5,Math.min(9.9,+(q*10).toFixed(1))):(8+(hashId(it.title)%16)/10),
+    new:i<8,hot:i%9===4,top:i%13===6};
+}
+
+function showLoading(){$('#main').innerHTML=`<div class="loading"><span class="spin"></span>${t('loading')}</div>`;}
+async function loadGames(){
+  showLoading();
+  let gp=[],gm=[];
+  const [r1,r2]=await Promise.allSettled([
+    fetch(FEED_GAMEPIX).then(r=>r.json()),
+    fetch(FEED_MONETIZE).then(r=>r.json())
+  ]);
+  if(r1.status==='fulfilled'){try{const d=r1.value;const items=Array.isArray(d)?d:(d.items||[]);gp=items.map(mapGamePix);}catch(e){}}
+  if(r2.status==='fulfilled'){try{const d=r2.value;if(Array.isArray(d))gm=d.map(mapItem);}catch(e){}}
+  GAMES=gp.concat(gm);   // GamePix(메인) 먼저 + GameMonetize
+  if(!GAMES.length){GAMES=BAKED.map(mapItem);toast(t('feedErr'));}
+  routeNav(activeNav);
+}
+
+function cardHTML(g){
+  const badge=g.hot?`<span class="badge hot">${t('hot')}</span>`:g.new?`<span class="badge new">${t('new')}</span>`:g.top?`<span class="badge top">${t('top')}</span>`:'';
+  return `<button class="card" data-id="${g.id}"><div class="thumb" style="background:var(--surface)">${g.thumb?`<img src="${g.thumb}" alt="${g.title}" loading="lazy" onerror="this.remove()">`:''}${badge}<span>${g.emoji}</span><span class="ov"><span class="pill">${t('play')}</span></span></div><div class="info"><div class="t">${g.title}</div><div class="rate"><span class="star">★</span> ${g.rating.toFixed(1)} <span style="opacity:.6">· ${genreLabel(g.genre)}</span></div></div></button>`;
+}
+function navBtn(item){return `<button class="nav ${item.id===activeNav?'on':''}" data-nav="${item.id}"><span class="emo">${item.emo}</span><span>${item.t[L]}</span></button>`;}
+function renderNav(){
+  $('#navMain').innerHTML=NAV_MAIN.map(navBtn).join('');$('#navGenre').innerHTML=NAV_GENRE.map(navBtn).join('');
+  document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{activeNav=b.dataset.nav;document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x.dataset.nav===activeNav));document.body.classList.remove('nav-open');$('#q').value='';routeNav(activeNav);window.scrollTo({top:0});});
+}
+function rowHTML(title,games){return games.length?`<section class="row"><div class="row-head"><span class="bar"></span><h2>${title}</h2><span class="chev">›</span></div><div class="scroller">${games.map(cardHTML).join('')}</div></section>`:'';}
+function renderHome(){
+  const hot=GAMES.filter(g=>g.hot);
+  const used=new Set(hot.map(g=>g.id));
+  const rest=GAMES.filter(g=>!used.has(g.id));
+  const forYou=rest.slice(0,14);       forYou.forEach(g=>used.add(g.id));
+  const featured=GAMES.filter(g=>!used.has(g.id)).slice(0,14); featured.forEach(g=>used.add(g.id));
+  const fresh=GAMES.filter(g=>!used.has(g.id)).slice(0,14);
+  // 장르별 줄 (내부링크 + 키워드) — 게임이 있는 장르만
+  const genreIds=['action','puzzle','drive','shoot','sports','arcade'];
+  let genreRows='';
+  genreIds.forEach(gid=>{
+    const gg=GAMES.filter(g=>g.genre===gid).slice(0,14);
+    if(gg.length>=6) genreRows+=rowHTML(genreLabel(gid),gg);
+  });
+  // Why 섹션
+  const why=WHY[L]||WHY.en;
+  const whyHTML=`<section class="why"><h2>${why.title}</h2><div class="whygrid">${why.items.map(([ic,ti,de])=>`<div class="whyc"><div class="wi">${ic}</div><h3>${ti}</h3><p>${de}</p></div>`).join('')}</div></section>`;
+  $('#main').innerHTML=
+    `<section class="intro"><h1>${ct('introTitle')}</h1><p>${ct('intro')}</p></section>`+
+    rowHTML(NAV_MAIN[2].t[L],hot.slice(0,14))+
+    rowHTML(t('recommend'),forYou)+
+    rowHTML(t('featured'),featured)+
+    rowHTML(t('fresh'),fresh)+
+    genreRows+
+    whyHTML;
+  bindCards();
+}
+function renderGrid(title,games){
+  $('#main').innerHTML=`<section class="row"><div class="row-head"><span class="bar"></span><h2>${title}</h2></div>${games.length?`<div class="grid">${games.map(cardHTML).join('')}</div>`:`<p class="empty">${t('empty')}</p>`}</section>`;
+  bindCards();
+}
+function routeNav(id){
+  if(!GAMES.length){showLoading();return;}
+  const genre=NAV_GENRE.find(x=>x.id===id);
+  if(id==='home')return renderHome();
+  if(id==='new')return renderGrid(NAV_MAIN[1].t[L],GAMES.filter(g=>g.new).length?GAMES.filter(g=>g.new):GAMES.slice(0,24));
+  if(id==='hot')return renderGrid(NAV_MAIN[2].t[L],GAMES.filter(g=>g.hot));
+  if(genre)return renderGrid(genre.t[L],GAMES.filter(g=>g.genre===id));
+  renderGrid(NAV_MAIN.find(x=>x.id===id)?.t[L]||'…',[]);
+}
+function bindCards(){document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));}
+
+$('#q').addEventListener('input',e=>{const s=e.target.value.trim().toLowerCase();if(!s)return routeNav(activeNav);
+  renderGrid(`${t('search_r')}: "${e.target.value}"`,GAMES.filter(g=>g.title.toLowerCase().includes(s)||genreLabel(g.genre).toLowerCase().includes(s)));});
+
+function spec(k,v){return `<div class="spec"><div class="k">${k}</div><div class="v">${v}</div></div>`;}
+function goFS(){
+  const el=document.getElementById('stage');if(!el)return;
+  const on=el.classList.toggle('max');
+  document.body.classList.toggle('fs-on',on);
+  const btn=document.getElementById('fsBtn');if(btn)btn.textContent=on?'✕':'⛶';
+  if(on){const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)try{f.call(el);}catch(e){}}
+  else{if(document.fullscreenElement){try{document.exitFullscreen();}catch(e){}}}
+}
+function openDetail(id){
+  const g=GAMES.find(x=>x.id===id);if(!g)return;
+  $('#dMain').innerHTML=`<div class="crumb">🎮 <b>${genreLabel(g.genre)}</b> › ${g.title}</div>
+    <div class="stage" id="stage"><iframe src="${g.url}" allow="autoplay; fullscreen; gamepad" allowfullscreen scrolling="no"></iframe><button class="fs-btn" id="fsBtn" title="${t('fs')}" aria-label="${t('fs')}">⛶</button></div>
+    <div class="d-title"><h1>${g.title}</h1><button class="share" onclick="toast('${t('share')} ✓')">↗ ${t('share')}</button></div>
+    <div class="d-rating">★ ${g.rating.toFixed(1)} <span style="color:var(--muted);font-weight:400">/ ${t('rating')}</span></div>
+    <div class="specs">${spec(t('category'),genreLabel(g.genre))}${spec(t('orient'),g.orient+t('orientS'))}${spec(t('platform'),t('platV'))}</div>
+    ${g.howto?`<div class="block"><h3>🎮 ${t('howto')}</h3><p>${g.howto}</p></div>`:''}
+    ${g.desc?`<div class="block"><h3>📖 ${t('about')}</h3><p>${g.desc}</p></div>`:''}
+    ${g.tags.length?`<div class="tags">${g.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`:''}
+    ${gameContent(g)}`;
+  $('#sideTitle').textContent=t('next');
+  const others=GAMES.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,8);
+  $('#dSide').innerHTML=others.map(o=>`<button class="mini" data-id="${o.id}"><div class="mthumb">${o.thumb?`<img src="${o.thumb}" onerror="this.remove()" alt="${o.title}">`:`<span>${o.emoji}</span>`}</div><div><div class="mt">${o.title}</div><div class="mr">★ ${o.rating.toFixed(1)}</div></div></button>`).join('');
+  $('#dSide').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{openDetail(m.dataset.id);$('#detail').scrollTop=0;});
+  const fs=document.getElementById('fsBtn');if(fs)fs.onclick=goFS;
+  const wasOpen=$('#detail').classList.contains('show');
+  $('#detail').classList.add('show');$('#dClose').style.display='flex';document.body.style.overflow='hidden';$('#detail').scrollTop=0;
+  if(!wasOpen){try{history.pushState({coco:'game'},'');}catch(e){}}
+}
+function closeDetail(fromPop){
+  if(!$('#detail').classList.contains('show'))return;
+  $('#detail').classList.remove('show');document.body.classList.remove('fs-on');$('#dClose').style.display='none';$('#dMain').innerHTML='';document.body.style.overflow='';
+  if(!fromPop && history.state && history.state.coco==='game'){try{history.back();}catch(e){}}
+}
+window.addEventListener('popstate',()=>{if($('#detail').classList.contains('show'))closeDetail(true);});
+$('#dClose').onclick=closeDetail;$('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('show')&&!document.fullscreenElement)closeDetail();});
+
+$('#burger').onclick=()=>{window.innerWidth<=900?document.body.classList.toggle('nav-open'):document.body.classList.toggle('collapsed');};
+$('#scdim').onclick=()=>document.body.classList.remove('nav-open');
+let tT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('show'),2200);}
+$('#langBtn').onclick=e=>{e.stopPropagation();$('#langMenu').classList.toggle('show');};
+document.addEventListener('click',()=>$('#langMenu').classList.remove('show'));
+const LCODE={ko:'KR',en:'EN',ja:'JP',id:'ID',vi:'VI',th:'TH'};
+$('#langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('#langCur').textContent=LCODE[L];$('#langMenu').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));applyLang();});
+function applyLang(){
+  document.documentElement.lang=L;
+  $('#q').placeholder=t('search');
+  // 푸터 다국어
+  $('#fAbout').textContent=ct('footAbout');$('#fPrivacy').textContent=ct('footPrivacy');
+  $('#fTerms').textContent=ct('footTerms');$('#fContact').textContent=ct('footContact');
+  $('#fDmca').textContent=ct('footDmca');$('#fDesc').textContent=ct('footDesc');
+  renderNav();routeNav(activeNav);
+}
+
+/* 방문자 국가/브라우저 언어 자동 감지 → 언어 자동 선택 (수동 전환 가능) */
+(function detectLang(){
+  const nav=(navigator.language||navigator.userLanguage||'en').toLowerCase();
+  if(nav.startsWith('ko'))L='ko';
+  else if(nav.startsWith('ja'))L='ja';
+  else if(nav.startsWith('id')||nav.startsWith('in'))L='id';
+  else if(nav.startsWith('vi'))L='vi';
+  else if(nav.startsWith('th'))L='th';
+  else L='en';  // 그 외 국가는 영어
+})();
+$('#langCur').textContent=LCODE[L];
+$('#langMenu').querySelector('[data-l="'+L+'"]').classList.add('on');
+renderNav();applyLang();
+loadGames();
+</script>
+</body>
+</html>
