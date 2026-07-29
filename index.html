@@ -25,6 +25,33 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5689268134386043" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://coco-games.com/#website",
+      "url": "https://coco-games.com/",
+      "name": "CoCo Games",
+      "description": "무료 온라인·플래시 게임 포털",
+      "inLanguage": ["ko","en","ja","id","vi","th"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://coco-games.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://coco-games.com/#org",
+      "name": "CoCo Games",
+      "url": "https://coco-games.com/",
+      "logo": "https://coco-games.com/icon-512.png"
+    }
+  ]
+}
+</script>
 
 <!-- ============================================================
   CoCo Games (코코게임즈) — v5
@@ -146,6 +173,14 @@
   footer.site a{color:var(--muted);text-decoration:none;font-size:13.5px}
   footer.site a:hover{color:var(--accent)}
   footer.site .fcopy{font-size:12.5px;opacity:.8}
+  .why{margin:38px 0 8px}
+  .why h2{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:20px;letter-spacing:-.3px;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .why h2::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--grad)}
+  .whygrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .whyc{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}
+  .whyc .wi{font-size:26px;margin-bottom:8px}
+  .whyc h3{font-family:"Manrope","Noto Sans KR";font-weight:700;font-size:15.5px;margin-bottom:5px}
+  .whyc p{color:var(--muted);font-size:13.5px;line-height:1.6}
   .d-title{display:flex;align-items:center;gap:12px;margin:18px 0 4px}
   .d-title h1{font-family:"Manrope","Noto Sans KR";font-weight:800;font-size:24px;letter-spacing:-.4px}
   .d-title .share{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 15px;border-radius:11px;font-weight:600;font-size:13px;cursor:pointer}
@@ -297,7 +332,7 @@ const CT={
     faq:g=>[[`${g.title}은(는) 무료인가요?`,`네, 코코게임즈의 모든 게임은 100% 무료이며 다운로드가 필요 없습니다.`],[`설치나 회원가입이 필요한가요?`,`아니요. 브라우저에서 클릭만 하면 바로 플레이할 수 있습니다.`],[`모바일에서도 되나요?`,`네, 스마트폰·태블릿 브라우저에서도 플레이할 수 있습니다.`]],
   },
   en:{
-    introTitle:'Welcome to CoCo Games',
+    introTitle:'Play Free Online Games — No Download',
     intro:'CoCo Games is a free online games portal you can play right in your browser — no install, no sign-up. Enjoy 200+ free HTML5 games across action, puzzle, arcade, shooting, racing and 2-player categories, on both desktop and mobile. Every game runs instantly with a single click, and new titles are added regularly. Turn a boring moment into fun with today\'s pick.',
     secFeatures:'Features', secTips:'Tips', secFaq:'FAQ',
     footAbout:'About', footPrivacy:'Privacy Policy', footTerms:'Terms', footContact:'Contact', footDmca:'DMCA',
@@ -348,6 +383,14 @@ const CT={
   },
 };
 const ct=k=>CT[L][k];
+const WHY={
+  ko:{title:'왜 코코게임즈인가',items:[['⚡','즉시 플레이','클릭 한 번이면 바로 시작, 로딩 기다림 최소.'],['⬇️','무설치','다운로드·설치 없이 브라우저에서 그대로.'],['📱','모바일 최적화','PC와 스마트폰 어디서나 편하게.'],['🛡️','안전한 게임','정식 배급 게임만 모아 안심하고 플레이.'],['🎮','수백 개 무료게임','매일 새로 추가되는 다양한 장르.']]},
+  en:{title:'Why CoCo Games',items:[['⚡','Play Instantly','One click and you\'re in — minimal loading.'],['⬇️','No Download','Runs right in your browser, nothing to install.'],['📱','Mobile Friendly','Play on desktop or phone, anywhere.'],['🛡️','Safe Games','Only licensed titles, play with peace of mind.'],['🎮','Hundreds of Free Games','New games added regularly across genres.']]},
+  ja:{title:'なぜCoCo Games？',items:[['⚡','すぐプレイ','クリック一つで開始、待ち時間も最小。'],['⬇️','インストール不要','ブラウザでそのまま、何も入れない。'],['📱','モバイル対応','PCでもスマホでもどこでも。'],['🛡️','安全なゲーム','正規配信のゲームのみで安心。'],['🎮','数百の無料ゲーム','毎日追加、豊富なジャンル。']]},
+  id:{title:'Kenapa CoCo Games',items:[['⚡','Main Instan','Satu klik langsung main, loading minimal.'],['⬇️','Tanpa Unduh','Jalan di browser, tak perlu instal.'],['📱','Ramah Ponsel','Main di desktop atau ponsel, di mana saja.'],['🛡️','Game Aman','Hanya game berlisensi, main dengan tenang.'],['🎮','Ratusan Game Gratis','Game baru ditambah rutin, banyak genre.']]},
+  vi:{title:'Vì Sao Chọn CoCo Games',items:[['⚡','Chơi Ngay','Một cú nhấp là vào, tải tối thiểu.'],['⬇️','Không Tải Về','Chạy ngay trên trình duyệt, không cài đặt.'],['📱','Thân Thiện Di Động','Chơi trên máy tính hay điện thoại, mọi nơi.'],['🛡️','Trò Chơi An Toàn','Chỉ game có bản quyền, yên tâm chơi.'],['🎮','Hàng Trăm Game Miễn Phí','Thêm game mới thường xuyên, nhiều thể loại.']]},
+  th:{title:'ทำไมต้อง CoCo Games',items:[['⚡','เล่นทันที','คลิกเดียวเริ่มเลย โหลดน้อยที่สุด.'],['⬇️','ไม่ต้องติดตั้ง','เล่นบนเบราว์เซอร์ ไม่ต้องลงอะไร.'],['📱','รองรับมือถือ','เล่นบนคอมหรือมือถือ ทุกที่.'],['🛡️','เกมปลอดภัย','เฉพาะเกมลิขสิทธิ์ เล่นได้สบายใจ.'],['🎮','เกมฟรีนับร้อย','เพิ่มเกมใหม่สม่ำเสมอ หลายแนว.']]},
+};
 function gameContent(g){
   const feats=CT[L].feat(g).map(x=>`<li>${x}</li>`).join('');
   const tips=CT[L].tips(g).map(x=>`<li>${x}</li>`).join('');
@@ -422,12 +465,24 @@ function renderHome(){
   const forYou=rest.slice(0,14);       forYou.forEach(g=>used.add(g.id));
   const featured=GAMES.filter(g=>!used.has(g.id)).slice(0,14); featured.forEach(g=>used.add(g.id));
   const fresh=GAMES.filter(g=>!used.has(g.id)).slice(0,14);
+  // 장르별 줄 (내부링크 + 키워드) — 게임이 있는 장르만
+  const genreIds=['action','puzzle','drive','shoot','sports','arcade'];
+  let genreRows='';
+  genreIds.forEach(gid=>{
+    const gg=GAMES.filter(g=>g.genre===gid).slice(0,14);
+    if(gg.length>=6) genreRows+=rowHTML(genreLabel(gid),gg);
+  });
+  // Why 섹션
+  const why=WHY[L]||WHY.en;
+  const whyHTML=`<section class="why"><h2>${why.title}</h2><div class="whygrid">${why.items.map(([ic,ti,de])=>`<div class="whyc"><div class="wi">${ic}</div><h3>${ti}</h3><p>${de}</p></div>`).join('')}</div></section>`;
   $('#main').innerHTML=
     `<section class="intro"><h1>${ct('introTitle')}</h1><p>${ct('intro')}</p></section>`+
     rowHTML(NAV_MAIN[2].t[L],hot.slice(0,14))+
     rowHTML(t('recommend'),forYou)+
     rowHTML(t('featured'),featured)+
-    rowHTML(t('fresh'),fresh);
+    rowHTML(t('fresh'),fresh)+
+    genreRows+
+    whyHTML;
   bindCards();
 }
 function renderGrid(title,games){
