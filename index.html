@@ -132,6 +132,8 @@
   .orig .lead{color:#d9d5de;font-size:15.5px;line-height:1.65;margin-bottom:16px}
   .orig ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
   .orig li{font-size:13px;font-weight:600;color:var(--text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 12px}
+  .orig-guide{display:inline-block;margin-left:14px;color:var(--text);font-weight:700;font-size:15px;text-decoration:none;opacity:.85}
+  .orig-guide:hover{opacity:1;color:var(--accent-2)}
   .orig-play{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(255,95,151,.35)}
   @media(max-width:820px){.orig{grid-template-columns:1fr;padding:18px;gap:18px}.orig .lead{font-size:14.5px}}
   .ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
@@ -294,6 +296,8 @@
     <a href="/terms.html" id="fTerms">이용약관</a>
     <a href="/contact.html" id="fContact">문의</a>
     <a href="/dmca.html" id="fDmca">DMCA</a>
+    <a href="/coco-merge.html">Coco Merge</a>
+    <a href="/guides/">Guides</a>
   </div>
   <div class="fcopy" id="fDesc">설치 없이 즐기는 무료 온라인 게임 포털</div>
   <div class="fcopy">© 2026 CoCo Games. All rights reserved.</div>
@@ -438,19 +442,19 @@ const BAKED=[
 const ORIG_FRUITS=[[2,'🍒','체리','Cherry'],[4,'🍓','딸기','Strawberry'],[8,'🍇','포도','Grape'],[16,'🍊','귤','Tangerine'],[32,'🍋','레몬','Lemon'],[64,'🍎','사과','Apple'],[128,'🍑','복숭아','Peach'],[256,'🥭','망고','Mango'],[512,'🍍','파인애플','Pineapple'],[1024,'🥥','코코넛','Coconut'],[2048,'🥥','황금코코넛','Golden Coconut'],[4096,'💎','다이아코코넛','Diamond Coconut'],[8192,'🌈','무지개코코넛','Rainbow Coconut'],[16384,'👑','코코킹','Coco King'],[32768,'🌌','갤럭시코코넛','Galaxy Coconut'],[65536,'✨','신의코코넛','Divine Coconut']];
 const ORIG_COMBO=[['2','NICE','x1.2'],['3','GREAT','x1.5'],['4','EXCELLENT','x2.0'],['5','AMAZING','x2.5'],['6','FANTASTIC','x3.0'],['7','UNREAL','x4.0'],['8+','COCO FEVER','x5.0']];
 const ORIG_TXT={
-  ko:{tag:'CoCo Games Original',lead:'같은 과일 두 개를 합치면 다음 과일로 진화해요. 체리에서 시작해 16단계를 거쳐 신의 코코넛까지 키워보세요. 코코게임즈가 직접 만든 오리지널 퍼즐 게임입니다.',chips:['🍒 16단계 과일 진화','🔥 콤보 최대 x5.0','🎵 진화 사운드','📱 PC·모바일'],play:'▶ 지금 플레이',
+  ko:{tag:'CoCo Games Original',lead:'같은 과일 두 개를 합치면 다음 과일로 진화해요. 체리에서 시작해 16단계를 거쳐 신의 코코넛까지 키워보세요. 코코게임즈가 직접 만든 오리지널 퍼즐 게임입니다.',chips:['🍒 16단계 과일 진화','🔥 콤보 최대 x5.0','🎵 진화 사운드','📱 PC·모바일'],play:'▶ 지금 플레이',guide:'공략 보기 →',
     howto:'방향키(PC) 또는 스와이프(모바일)로 판 전체를 밀어요. 같은 과일끼리 부딪히면 하나로 합쳐지면서 다음 단계 과일이 돼요. 판이 가득 차서 더 이상 움직일 수 없으면 게임이 끝나요.',
     about:'코코머지는 2048 방식에 과일 진화와 콤보 시스템을 더한 머지 퍼즐 게임이에요. 과일 그림과 효과음을 모두 직접 제작했고, 32 이상의 숫자를 처음 만들 때마다 진화 사운드와 특별 연출이 나와요. 짧게 한 판씩 즐기기 좋고, 콤보를 이어가면 점수가 빠르게 올라가요.',
     secFruits:'과일 진화 도감',secCombo:'콤보 시스템',comboDesc:'제한 시간 안에 계속 합치면 콤보가 쌓이고 점수 배수가 올라가요. 콤보가 높아질수록 다음 합치기까지 주어지는 시간은 짧아져요 (2.4초에서 1.2초까지).',
     secTips:'고득점 팁',tips:['가장 큰 과일을 한쪽 구석에 고정해두고 그 방향으로만 모아요.','네 방향을 다 쓰기보다 두세 방향 위주로 미는 게 판이 덜 꼬여요.','콤보 중에는 바로 합칠 수 있는 칸을 미리 봐두고 빠르게 이어가요. 8콤보부터 COCO FEVER로 x5.0이에요.','작은 과일이 큰 과일 사이에 끼지 않게, 새 과일이 나오는 자리를 비워두세요.'],
     faq:[['코코머지는 무료인가요?','네, 무료예요. 설치나 회원가입 없이 브라우저에서 바로 플레이할 수 있어요.'],['최종 과일은 뭔가요?','65536 신의 코코넛이 마지막 단계예요. 1024 코코넛을 만들면 완성 축하가 나오고 계속 이어서 플레이할 수 있어요.'],['모바일에서도 되나요?','네, 스마트폰과 태블릿에서 스와이프로 플레이할 수 있어요.']]},
-  en:{tag:'CoCo Games Original',lead:'Merge two of the same fruit and it evolves into the next one. Start with a cherry and grow it through 16 stages up to the Divine Coconut. An original puzzle game made by CoCo Games.',chips:['🍒 16 fruit stages','🔥 Combos up to x5.0','🎵 Evolution sounds','📱 PC & mobile'],play:'▶ Play Now',
+  en:{tag:'CoCo Games Original',lead:'Merge two of the same fruit and it evolves into the next one. Start with a cherry and grow it through 16 stages up to the Divine Coconut. An original puzzle game made by CoCo Games.',chips:['🍒 16 fruit stages','🔥 Combos up to x5.0','🎵 Evolution sounds','📱 PC & mobile'],play:'▶ Play Now',guide:'Full guide →',
     howto:'Use the arrow keys (PC) or swipe (mobile) to slide the whole board. When two matching fruits collide they merge into the next fruit. The game ends when the board is full and no moves are left.',
     about:'Coco Merge is a 2048-style merge puzzle with fruit evolution and a combo system. All fruit art and sound effects are original, and every time you reach a new tile of 32 or higher you get an evolution sound and special effect. Quick to pick up, and chaining combos makes your score climb fast.',
     secFruits:'Fruit Evolution Guide',secCombo:'Combo System',comboDesc:'Keep merging within the time window to build a combo and raise your score multiplier. The higher the combo, the shorter the window (from 2.4s down to 1.2s).',
     secTips:'High Score Tips',tips:['Keep your biggest fruit locked in one corner and build toward it.','Stick mostly to two or three directions instead of all four.','During a combo, spot the next merge in advance and keep it going. 8+ combos trigger COCO FEVER at x5.0.','Keep space open where new fruits spawn so small fruits do not get trapped between big ones.'],
     faq:[['Is Coco Merge free?','Yes. No download or sign-up, just play in your browser.'],['What is the final fruit?','The 65536 Divine Coconut is the last stage. Reaching the 1024 Coconut shows a completion message and you can keep playing.'],['Does it work on mobile?','Yes, swipe to play on phones and tablets.']]},
-  ja:{tag:'CoCo Games Original',lead:'同じフルーツを2つ合わせると次のフルーツに進化。チェリーから始めて16段階、神のココナッツまで育てよう。CoCo Gamesが自作したオリジナルパズルゲームです。',chips:['🍒 16段階のフルーツ進化','🔥 コンボ最大x5.0','🎵 進化サウンド','📱 PC・スマホ対応'],play:'▶ 今すぐプレイ',
+  ja:{tag:'CoCo Games Original',lead:'同じフルーツを2つ合わせると次のフルーツに進化。チェリーから始めて16段階、神のココナッツまで育てよう。CoCo Gamesが自作したオリジナルパズルゲームです。',chips:['🍒 16段階のフルーツ進化','🔥 コンボ最大x5.0','🎵 進化サウンド','📱 PC・スマホ対応'],play:'▶ 今すぐプレイ',guide:'攻略ガイド →',
     howto:'矢印キー（PC）またはスワイプ（スマホ）で盤面全体をスライド。同じフルーツがぶつかると合体して次のフルーツになります。盤面が埋まって動けなくなるとゲーム終了です。',
     about:'ココマージは2048スタイルにフルーツ進化とコンボシステムを加えたマージパズルです。フルーツの絵と効果音はすべてオリジナル。32以上の数字を初めて作るたびに進化サウンドと特別演出が入ります。',
     secFruits:'フルーツ進化図鑑',secCombo:'コンボシステム',comboDesc:'制限時間内に合体を続けるとコンボが溜まり、スコア倍率が上がります。コンボが高くなるほど制限時間は短くなります（2.4秒から1.2秒まで）。',
@@ -467,7 +471,7 @@ function origHeroHTML(){
     <div class="orig-art"><div class="orig-fruits">${ORIG_FRUITS.slice(0,8).map(f=>`<span>${f[1]}</span>`).join('')}</div><img src="${ORIG_GAME.thumb}" alt="${ORIG_GAME.title}" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
     <div><span class="orig-tag">⭐ ${o.tag}</span><h2>${ORIG_GAME.title}</h2><p class="lead">${o.lead}</p>
       <ul>${o.chips.map(c=>`<li>${c}</li>`).join('')}</ul>
-      <button class="orig-play" type="button">${o.play}</button></div>
+      <button class="orig-play" type="button">${o.play}</button> <a class="orig-guide" href="/coco-merge.html" onclick="event.stopPropagation()">${o.guide}</a></div>
   </section>`;
 }
 function origContent(){
@@ -546,6 +550,8 @@ function renderHome(){
   });
   // Why 섹션
   const why=WHY[L]||WHY.en;
+  const GUIDE_LIST=[['2048-merge-strategy','🧩','Merge Puzzle Strategy'],['what-are-merge-games','🍓','What Are Merge Games?'],['what-happened-to-flash-games','🕹️','What Happened to Flash Games'],['browser-games-safety','🛡️','Are Browser Games Safe?'],['play-browser-games-on-phone','📱','Browser Games on Your Phone'],['casual-games-for-short-breaks','☕','Games for a 5-Minute Break']];
+  const guidesHTML=`<section class="why"><h2>📚 <a href="/guides/" style="color:inherit;text-decoration:none">Guides & Tips</a></h2><div class="whygrid">${GUIDE_LIST.map(([sl,ic,ti])=>`<a class="whyc" href="/guides/${sl}.html" style="text-decoration:none;color:inherit"><div class="wi">${ic}</div><h3>${ti}</h3></a>`).join('')}</div></section>`;
   const whyHTML=`<section class="why"><h2>${why.title}</h2><div class="whygrid">${why.items.map(([ic,ti,de])=>`<div class="whyc"><div class="wi">${ic}</div><h3>${ti}</h3><p>${de}</p></div>`).join('')}</div></section>`;
   $('#main').innerHTML=
     origHeroHTML()+
@@ -555,6 +561,7 @@ function renderHome(){
     rowHTML(t('featured'),featured)+
     rowHTML(t('fresh'),fresh)+
     genreRows+
+    guidesHTML+
     whyHTML;
   bindCards();
   const oh=$('#origHero');if(oh){oh.onclick=()=>openDetail(ORIG_GAME.id);oh.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(ORIG_GAME.id);}};}
